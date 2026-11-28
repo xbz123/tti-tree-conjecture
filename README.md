@@ -72,4 +72,4 @@ Claude (Anthropic); see the section "Use of AI tools" in the paper.
 
 ## License
 
-Code (Lean sources and scripts): MIT, see [`LICENSE`](LICENSE). Paper text and notes: CC BY 4.0.
+Code (Lean sources and scripts): MIT, see [`LICENSE`](LICENSE). The paper (`paper/main.tex`, `paper/main.pdf`) and the notes (`notes/`) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
