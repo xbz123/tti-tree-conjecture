@@ -27,7 +27,7 @@
 \author{Bingzhou Xie}
 \email{bingzhouxie@gmail.com}
 
-\date{Draft of 28 November 2026}
+\date{28 November 2026}
 
 \begin{document}
 
@@ -54,7 +54,8 @@ Azari~\cite{Azari} introduced the \emph{total transmission irregularity}
 \[
   \TTI(G)=\sum_{\{u,v\}\subseteq V}|\sigma(u)-\sigma(v)|,
 \]
-computed it for paths and stars, and left its extremal values over classes such as trees open.
+as a measure of how far a graph is from being transmission regular, computed it for some familiar graphs and gave
+bounds for it.
 
 The same quantity arose independently in the study of random walks. For a connected graph $G$ let $H(u,v)$ be the
 expected hitting time of $v$ by the simple random walk started at $u$. Palacios~\cite{Pal25} defined the
@@ -691,15 +692,12 @@ vertices is a path) instead of the branch argument of Section~\ref{sec:unique}.
 The closed form of $\TTI(P_n)$ quoted in the introduction is not part of the formalisation (it is taken from~\cite{TPP}
 and checked numerically). The formalisation was carried out and compiled on the author's own machine with AI
 assistance (Section~\ref{sec:ai}). The Lean sources are available at \url{https://github.com/xbz123/tti-tree-conjecture}.
-% [CONFIRM] (1) paste the exact Lean statements of the two theorems and check that the Lean definition of A
-% matches TTI as defined here (including the range of n); (2) re-run `lake build` and `#print axioms` from a clean
-% checkout; (3) add the repository URL / archive DOI.
 % [OPTIONAL] Corollary 1.3 (HT) is not formalised.
 
 % ===========================================================================
 \section{Related work}
 
-The quantity $\TTI$ was introduced by Azari~\cite{Azari}, who computed it for paths and stars. The decomposition
+The quantity $\TTI$ was introduced by Azari~\cite{Azari}. The decomposition
 $\HT=m\,\mathrm{Kf}+A$ and the question answered here are from~\cite{TPP}; the hitting time index is from~\cite{Pal25},
 see also~\cite{PS25}. In~\cite{PTWP} it is shown that the maximum of $\HT$ over connected graphs on $n$ vertices has
 order $n^5$ and that lollipop graphs reach the order $n^5$; the conjecture of~\cite{Pal25} that the path is the
