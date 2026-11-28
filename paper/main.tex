@@ -1,0 +1,633 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{alltt}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\TTI}{\operatorname{TTI}}
+\newcommand{\HT}{\operatorname{HT}}
+\newcommand{\pos}[1]{\left(#1\right)^{+}}
+
+% ---------------------------------------------------------------------------
+% DRAFT. Items marked [REVIEW] must be checked by a human before submission.
+% Author names, affiliations and the final AI statement are to be filled in /
+% confirmed by the author(s). Nothing in this file has been submitted anywhere.
+% ---------------------------------------------------------------------------
+
+\title{The path uniquely maximises the total transmission irregularity of trees}
+
+\author{Bingzhou Xie}
+\email{bingzhouxie@gmail.com}
+
+\date{Draft of 28 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a vertex $v$ of a tree $T$ let $\sigma(v)=\sum_{x}d(v,x)$ be its transmission. We prove that the
+total transmission irregularity $\TTI(T)=\sum_{\{u,v\}}|\sigma(u)-\sigma(v)|$ of a tree on $n$ vertices is at most
+$\TTI(P_n)$, with equality only for the path $P_n$. This answers a question of Tamura, Palacios and Petojevi\'c.
+In fact we prove the stronger statement that for every $k$, the difference between the sum of the $k$ largest and the
+sum of the $k$ smallest transmissions is maximised by the path. Since the hitting time index of a tree satisfies
+$\HT(T)=(n-1)W(T)+\TTI(T)$, where $W$ is the Wiener index, it follows that the path is also the unique maximiser of the
+hitting time index among trees, confirming a remark of Palacios, Tamura, Wiberg and Petojevi\'c. Parts of the proof reduce to
+explicit polynomial identities and positivity certificates, which we verify by exact computer algebra; scripts are
+provided as ancillary files.
+\end{abstract}
+
+\maketitle
+
+% ===========================================================================
+\section{Introduction}
+
+Let $T$ be a tree with vertex set $V$, $|V|=n$, and let $d(u,v)$ denote the distance in $T$. The \emph{transmission}
+(or status) of a vertex is $\sigma(v)=\sum_{x\in V}d(v,x)$, and $W(T)=\frac12\sum_v\sigma(v)$ is the Wiener index.
+Azari~\cite{Azari} introduced the \emph{total transmission irregularity}
+\[
+  \TTI(G)=\sum_{\{u,v\}\subseteq V}|\sigma(u)-\sigma(v)|,
+\]
+computed it for paths and stars, and left its extremal values over classes such as trees open.
+
+The same quantity arose independently in the study of random walks. For a connected graph $G$ let $H(u,v)$ be the
+expected hitting time of $v$ by the simple random walk started at $u$. Palacios~\cite{Pal25} defined the
+\emph{hitting time index}
+\[
+  \HT(G)=\sum_{\{u,v\}}\max\{H(u,v),H(v,u)\}.
+\]
+Tamura, Palacios and Petojevi\'c~\cite{TPP} showed that $\HT(G)=m\,\mathrm{Kf}(G)+A(G)$, where $m=|E(G)|$,
+$\mathrm{Kf}$ is the Kirchhoff index and $A(G)=\frac12\sum_{\{u,v\}}|H(u,v)-H(v,u)|$ is an \emph{asymmetry term};
+for a tree, $A(T)=\TTI(T)$ (see Section~\ref{sec:HT}). In \cite[\S7]{TPP} they asked whether $A(T)\le A(P_n)$ for every
+tree $T$ on $n$ vertices, with equality only for the path. Our main result answers this question affirmatively.
+
+\begin{theorem}\label{thm:main}
+For every tree $T$ on $n$ vertices, $\TTI(T)\le\TTI(P_n)$, with equality if and only if $T\cong P_n$.
+\end{theorem}
+
+Explicitly~\cite{TPP}, $\TTI(P_n)=n^2(n^2-4)/24$ for even $n$ and $(n^2-1)(n^2-3)/24$ for odd $n$.
+
+For $1\le k\le n-1$ let $D_k(T)$ be the sum of the $k$ largest transmissions minus the sum of the $k$ smallest ones.
+Theorem~\ref{thm:main} follows from the following stronger statement.
+
+\begin{theorem}\label{thm:Dk}
+For every tree $T$ on $n$ vertices and every $1\le k\le n-1$, $D_k(T)\le D_k(P_n)$.
+\end{theorem}
+
+Combined with the classical fact that the path uniquely maximises the Wiener index among trees~\cite{EJS,DEG}, the
+identity $\HT(T)=(n-1)W(T)+\TTI(T)$ gives:
+
+\begin{corollary}\label{cor:HT}
+For every tree $T$ on $n$ vertices, $\HT(T)\le\HT(P_n)$, with equality if and only if $T\cong P_n$.
+\end{corollary}
+
+Palacios~\cite{Pal25} conjectured that the path maximises $\HT$ among all connected graphs on $n$ vertices.
+Palacios, Tamura, Wiberg and Petojevi\'c~\cite[\S3]{PTWP} disproved this conjecture with the lollipop graph $L(6,4)$
+(a clique $K_4$ with a path on two vertices attached by an edge), for which $\HT(L(6,4))=224>223=\HT(P_6)$, and remarked
+in passing that the path seems to attain the maximum value of $\HT$ among trees. Corollary~\ref{cor:HT} confirms this
+observation.
+
+\subsection*{Structure of the proof}
+Section~\ref{sec:prelim} collects elementary facts and reduces Theorem~\ref{thm:main} to Theorem~\ref{thm:Dk}.
+In Section~\ref{sec:key} we choose, for each $k$, two \emph{multipliers} $0\le a\le b$ with $a(n-k)+bk=D_k(P_n)$,
+and reduce Theorem~\ref{thm:Dk} to a \emph{Key Lemma}: $\sum_v g(\varphi(v))\le0$, where
+$g(x)=\pos{x-b}-\min(x,a)$ and $\varphi=\sigma-\min\sigma$. Section~\ref{sec:induction} proves the Key Lemma by
+induction over rooted subtrees, using three inequalities about two extremal shapes (chains and stars):
+(T) in Section~\ref{sec:T}, (F) in Section~\ref{sec:F} and (Z) in Section~\ref{sec:Z}. Uniqueness is proved in
+Section~\ref{sec:unique}, and Corollary~\ref{cor:HT} in Section~\ref{sec:HT}. Section~\ref{sec:computer} lists the
+computer-checked steps and independent numerical verification, Section~\ref{sec:lean} describes a Lean formalisation,
+and Section~\ref{sec:ai} states how AI tools were used.
+
+% ===========================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout $T$ is a tree on $n\ge3$ vertices (for $n\le3$ every tree is a path) and $h=\lfloor n/2\rfloor$.
+For $x\in\mathbb R$ we write $\pos{x}=\max(x,0)$.
+
+\begin{lemma}[edge rule]\label{lem:edge}
+If $uv$ is an edge and the component of $T-uv$ containing $v$ has $t$ vertices, then $\sigma(v)-\sigma(u)=n-2t$.
+\end{lemma}
+\begin{proof}
+Moving from $u$ to $v$ decreases the distance to the $t$ vertices on $v$'s side by one and increases it to the other
+$n-t$ vertices by one.
+\end{proof}
+
+A \emph{centroid} is a vertex $c$ minimising $\sigma$. By Lemma~\ref{lem:edge}, every component (\emph{branch}) of
+$T-c$ has at most $h$ vertices. Put $\varphi(v)=\sigma(v)-\sigma(c)\ge0$.
+
+\begin{lemma}\label{lem:phi}
+Let $c=v_0,v_1,\dots,v_d=v$ be the path from $c$ to $v$, and let $t_i$ be the number of vertices of the component of
+$T-v_{i-1}v_i$ that contains $v_i$. Then $h\ge t_1>t_2>\dots>t_d\ge1$ and $\varphi(v)=\sum_{i=1}^d(n-2t_i)$.
+\end{lemma}
+\begin{proof}
+The formula is Lemma~\ref{lem:edge} summed along the path. The sets counted by $t_i$ are nested and strictly
+decreasing, and $t_1$ is the size of a branch at $c$.
+\end{proof}
+
+\begin{lemma}\label{lem:sumDk}
+Let $\sigma_{(1)}\le\dots\le\sigma_{(n)}$ be the transmissions in increasing order. Then
+$D_k=\sum_{i>n-k}\sigma_{(i)}-\sum_{i\le k}\sigma_{(i)}$ satisfies $D_k=D_{n-k}$ and
+$\TTI(T)=\sum_{k=1}^{n-1}D_k(T)$.
+\end{lemma}
+\begin{proof}
+Both sides of the second identity equal $\sum_i(2i-n-1)\sigma_{(i)}$: the $i$-th smallest value lies among the
+$k$ largest for $i-1$ values of $k\in[1,n-1]$ and among the $k$ smallest for $n-i$ values. The first identity follows
+from complementing both $k$-sets.
+\end{proof}
+
+Hence Theorem~\ref{thm:Dk} implies the inequality of Theorem~\ref{thm:main}, and by symmetry it suffices to prove
+Theorem~\ref{thm:Dk} for $1\le k\le h$.
+
+\paragraph{The path.} For $n=2h+1$ the multiset $\{\varphi(v)\}$ of $P_n$ is $\{0\}\cup\{d^2,d^2:1\le d\le h\}$;
+for $n=2h$ it is $\{m(m+1),m(m+1):0\le m\le h-1\}$. This gives $D_k(P_n)$ explicitly (Section~\ref{sec:key}).
+
+% ===========================================================================
+\section{Multipliers and the Key Lemma}\label{sec:key}
+
+Fix $1\le k\le h$. Define $(a,b)$ as follows.
+\begin{itemize}
+\item $n$ even: $j=\lceil k/2\rceil-1$, $a=j(j+1)$, $b=(h-j)(h-j-1)$.
+\item $n$ odd, $k=2j+1$: $a=j(j+1)$, $b=(h-j)^2$.
+\item $n$ odd, $k=2j$: $a=j^2$, $b=(h+1-j)(h-j)$.
+\end{itemize}
+In all cases $0\le a\le b$ (since $k\le h$).
+
+\begin{lemma}[identity (E)]\label{lem:E}
+$a(n-k)+bk=D_k(P_n)$.
+\end{lemma}
+\begin{proof}
+Using the multisets of the path above, both sides are polynomials in $(h,j)$ in each of the four parity cases; for
+example for $n=2h+1$, $k=2j+1$,
+\[
+  D_k(P_n)=2\sum_{d=h-j+1}^{h}d^2+(h-j)^2-2\sum_{d=1}^{j}d^2 = j(j+1)(n-2j-1)+(h-j)^2(2j+1).
+\]
+The four identities are verified by expanding (script \texttt{E\_sym.py}).
+\end{proof}
+
+Let $g(x)=g_{a,b}(x)=\pos{x-b}-\min(x,a)$ for $x\ge0$. It is convex and piecewise linear with slopes $-1,0,1$.
+
+\begin{lemma}[Key Lemma]\label{lem:key}
+For every tree $T$ on $n$ vertices and every $1\le k\le h$, $\sum_{v\in V}g(\varphi(v))\le0$.
+\end{lemma}
+
+\begin{proposition}\label{prop:keyimpliesDk}
+Lemma~\ref{lem:key} implies Theorem~\ref{thm:Dk}.
+\end{proposition}
+\begin{proof}
+Let $X$ ($Y$) be a set of $k$ vertices with the largest (smallest) transmissions. Then
+$D_k=\sum_X\varphi-\sum_Y\varphi$. Using $\varphi\le b+\pos{\varphi-b}$, the Key Lemma
+$\sum_V\pos{\varphi-b}\le\sum_V\min(\varphi,a)$, and $\varphi\ge\min(\varphi,a)$ on $Y$,
+\[
+D_k\le bk+\sum_V\pos{\varphi-b}-\sum_Y\min(\varphi,a)\le bk+\sum_{v\notin Y}\min(\varphi(v),a)\le bk+a(n-k)=D_k(P_n).\qedhere
+\]
+\end{proof}
+
+% ===========================================================================
+\section{Induction over rooted subtrees}\label{sec:induction}
+
+A \emph{rooted subtree} is a branch-like piece $D$ hanging from a parent vertex. For $v\in D$ let
+$\varphi_D(v)=\sum_{u}(n-2|D_u|)$, the sum over the vertices $u$ on the path from the root of $D$ to $v$, where $D_u$ is
+the subtree below $u$. For a branch $D$ at the centroid, $\varphi=\varphi_D$ on $D$ by Lemma~\ref{lem:edge}.
+For $s\ge0$ (an \emph{offset}) put $G(D,s)=\sum_{v\in D}g(s+\varphi_D(v))$, and for a forest add the values of its trees.
+
+\begin{definition}[chains, stars, leaves]
+For $1\le t\le h$ and $s\ge0$ let
+\begin{align*}
+C(t,s)&=\sum_{i=1}^{t}g\bigl(s+i(n-2t+i-1)\bigr) &&\text{(a path of $t$ vertices hanging from its end)},\\
+S(c,s)&=g(s+n-2c)+(c-1)\,g(s+2n-2c-2) &&\text{(a star of $c$ vertices hanging from its centre)},\\
+\mathrm{FM}(t,s)&=\max\{C(t,s),\;t\,g(s+n-2)\} &&\text{(chain, or $t$ separate leaves)}.
+\end{align*}
+Write $\ell=n-2$; note $C(1,s)=g(s+\ell)$.
+\end{definition}
+
+\begin{proposition}\label{prop:ind}
+Assume, for the given $n$ and $(a,b)$:
+\begin{itemize}
+\item[(T)] $S(c,s)\le\mathrm{FM}(c,s)$ for $1\le c\le h-1$ and $s\ge0$;
+\item[(F)] $\mathrm{FM}(t_1,s)+\mathrm{FM}(t_2,s)\le\mathrm{FM}(t_1+t_2,s)$ for $t_1,t_2\ge1$, $t_1+t_2\le h-1$, $s\ge0$;
+\item[(Z)] $C(z,0)\le0$ and $S(z,0)\le0$ for $1\le z\le h$.
+\end{itemize}
+Then the Key Lemma holds.
+\end{proposition}
+\begin{proof}
+We show by induction on size: (a) a rooted subtree $D$ of size $c\le h$ satisfies
+$G(D,s)\le\max\{C(c,s),S(c,s)\}$; (b) a forest of total size $t\le h-1$ satisfies $G\le\mathrm{FM}(t,s)$.
+For (a): the root of $D$ has $\varphi_D=n-2c$, and the children form a forest of size $c-1\le h-1$ hanging at offset
+$s'=s+n-2c$. By (b), $G(D,s)\le g(s')+\mathrm{FM}(c-1,s')$. Now $g(s')+C(c-1,s')=C(c,s)$ (the chain of $c-1$
+continued upwards; indeed $s'+i(n-2(c-1)+i-1)=s+(i+1)(n-2c+(i+1)-1)$), and
+$g(s')+(c-1)g(s'+\ell)=S(c,s)$. For (b): each tree of the forest has size $c_i\le h-1$, so by (a) and (T) its value is
+at most $\mathrm{FM}(c_i,s)$ (note $C\le\mathrm{FM}$ trivially), and (F) merges the bounds.
+Finally, at the centroid $g(\varphi(c))=g(0)=0$ and each branch has size $z\le h$, so by (a) and (Z) each branch
+contributes at most $0$.
+\end{proof}
+
+\paragraph{Reduction to thresholds.}
+For $s\le a$ we have $g_{a,b}(s+x)=g_{a-s,b-s}(x)-s$, and for $s>a$, $g_{a,b}(s+x)=\pos{x-(b-s)}-a$, which (as all
+arguments below are $\ge0$) is $g_{0,\max(b-s,0)}(x)$ up to an additive constant and, if $b<s$, a linear function.
+Both sides of (T) and of (F) contain the same number of $g$-terms, so constants cancel. Hence it suffices to prove
+(T) and (F) with $s=0$ \emph{for all thresholds} $0\le a\le b$ (we keep writing $a,b$). Only (Z) uses the actual
+multipliers.
+
+\paragraph{A useful identity.} For a finite multiset $S\subset[0,\infty)$ put $U_S(x)=\sum_{y\in S}\pos{y-x}$.
+For multisets $X,W$ of equal size,
+\begin{equation}\label{eq:beta}
+\sum_{w\in W}g(w)-\sum_{x\in X}g(x)=\beta(a)+\beta(b)-\beta(0),\qquad \beta=U_W-U_X,
+\end{equation}
+because $\min(x,a)=x-\pos{x-a}$ and $U_S(0)=\sum S$. Also $U_W\ge U_X$ everywhere iff $W$ weakly majorises $X$
+(the sum of the $p$ largest elements of $W$ is at least that of $X$ for every $p$), since
+$U_S(x)=\max_p(\text{sum of the $p$ largest}-px)$.
+
+% ===========================================================================
+\section{Proof of (T)}\label{sec:T}
+
+Fix $1\le c\le h-1$, so $n\ge2c+2$. The star values are $m=n-2c$ once and $M=2n-2c-2$ ($c-1$ times); the chain values
+are $y_i=i(n-2c+i-1)$, $1\le i\le c$, increasing, with $y_1=m$; the leaves value is $\ell=n-2\le M$.
+
+\begin{lemma}\label{lem:chainstar}
+$\sum_i y_i-\bigl(m+(c-1)M\bigr)=\sum_{t=1}^{c-1}(t-1)(n-2t-2)\ge0$ and $m+(c-1)M-c\ell=(c-1)(n-2c-2)\ge0$.
+\end{lemma}
+\begin{proof}
+Direct computation. % [REVIEW] the first identity: verify by hand or with a CAS (we checked it symbolically).
+\end{proof}
+
+\begin{proof}[Proof of (T)]
+(i) The chain weakly majorises the star: the partial sums of the $p$ largest chain values are concave in $p$, vanish at
+$p=0$, and at $p=c-1$ equal $\sum y_i-m\ge(c-1)M$ by Lemma~\ref{lem:chainstar}; hence they are $\ge pM$ for $p\le c-1$,
+and at $p=c$ they are $\ge m+(c-1)M$. So $U_{\rm star}\le U_{\rm chain}$.
+
+(ii) If $a\le M$: $\sum_i\min(y_i,a)\le\min(m,a)+(c-1)a=\sum_{\rm star}\min(\cdot,a)$, hence
+$\sum g(\text{star})=U_{\rm star}(b)-\sum_{\rm star}\min(\cdot,a)\le U_{\rm chain}(b)-\sum_i\min(y_i,a)=C(c,0)$.
+
+(iii) If $a>M$: then $b\ge a>M\ge$ every star value and $\ell\le M<a$, so $\sum g(\text{star})=-(m+(c-1)M)
+\le-c\ell=c\,g(\ell)$ by Lemma~\ref{lem:chainstar}.
+\end{proof}
+
+% ===========================================================================
+\section{Proof of (F)}\label{sec:F}
+
+Since $C(1,0)=g(\ell)$, we can write $\mathrm{FM}(t)=t\,C(1)+E(t)^{+}$ with $E(t)=C(t)-t\,C(1)$ (all at $s=0$).
+Thus (F) is equivalent to the superadditivity $E(t_1)^{+}+E(t_2)^{+}\le E(t_1+t_2)^{+}$ for $t_1+t_2\le h-1$.
+If both $E(t_i)\le0$ there is nothing to prove; the case of exactly one positive term (CL) and of two positive terms (CC)
+are treated below.
+
+Let $t=t_1+t_2\le h-1$ (so $n\ge2t+2$), $X_1,X_2,Y$ the value multisets of the chains of $t_1,t_2,t$ vertices, and
+$\beta=U_Y-U_{X_1}-U_{X_2}$. Then $E(t)-E(t_1)-E(t_2)=C(t)-C(t_1)-C(t_2)=\beta(a)+\beta(b)-\beta_0$ by
+\eqref{eq:beta}, where $\beta_0=\beta(0)=t_1t_2(n-2t-2)\ge0$.
+
+\begin{lemma}[(i), majorisation]\label{lem:maj}
+$Y$ weakly majorises $X_1\cup X_2$; i.e.\ $\beta\ge0$.
+\end{lemma}
+\begin{proof}
+The sum of the $p$ largest elements of $X_1\cup X_2$ is the maximum over $k_1+k_2=p$ of the sums of the $k_1$ largest of
+$X_1$ and the $k_2$ largest of $X_2$, so we must show $\mathrm{Top}_{k_1+k_2}(Y)\ge\mathrm{Top}_{k_1}(X_1)+\mathrm{Top}_{k_2}(X_2)$.
+These are explicit polynomials. Assume $t_2\le t_1$. If $k_1+k_2\le t_1$, the difference equals
+$(k_1+k_2)\Phi-k_1k_2(2t_2-k_2+1)+k_2(t_1-t_2-k_1)(N-k_1)$ with $N=n-1-t\ge t+1$ and $\Phi=t_2(N-t_1)$; it is
+increasing in $N$ (coefficient $k_2t_1+k_1t_2-k_1k_2\ge0$) and at $N=t+1$, after substituting $t_1=k_1+k_2+p$,
+$t_2=k_2+q$, becomes a polynomial in $k_1,k_2,p,q\ge0$ with non-negative coefficients. If $k_1+k_2>t_1$, the
+substitution $k_1=t_1-u$, $k_2=u+r$, $t_2=u+r+q$, $t_1=t_2+d$, $n=2t+2+w$ gives a polynomial in $u,r,q,d,w\ge0$
+with non-negative coefficients. (Scripts \texttt{maj\_case1.py}, \texttt{maj\_case2.py}, which also check the closed
+forms against direct computation.)
+% [REVIEW] the polynomials should be printed in the final version.
+\end{proof}
+
+\begin{lemma}[(ii-a)]\label{lem:iia}
+$\beta(x)\ge\beta_0$ for $0\le x\le n$.
+\end{lemma}
+\begin{proof}
+Write $L_S(x)=\sum_{y\in S}\min(y,x)$, so $U_S(x)=\sum S-L_S(x)$ and the claim is $L_Y(x)\le L_{X_1}(x)+L_{X_2}(x)$.
+Chain values are $Y_i=i(n-2t+i-1)$ and $X_{r,i}=i(n-2t_r+i-1)$. If $X_{1,2}<n$ and $X_{2,2}<n$ then
+$n<4t_1-2$ and $n<4t_2-2$, so $n<2t-2$, a contradiction. Hence one chain, call it $X_o$ (of size $t_o$), has all its
+elements of index $\ge2$ at least $n\ge x$; call the other $X_c$ (size $t_c$). Since $Y_i\le X_{c,i}$ for $i\le t_c$,
+\begin{gather*}
+L_Y(x)\le\min(Y_1,x)+\sum_{i=2}^{t_c}\min(X_{c,i},x)+t_o\,x,\\
+L_{X_c}+L_{X_o}=\min(X_{c,1},x)+\sum_{i=2}^{t_c}\min(X_{c,i},x)+\min(X_{o,1},x)+(t_o-1)x .
+\end{gather*}
+With $p=X_{c,1}$, $q=X_{o,1}$ we have $Y_1=p+q-n$ and $p,q<n$, and $\min(p+q-n,x)+x\le\min(p,x)+\min(q,x)$ for
+$0\le x\le n$ (check the four cases $p\gtrless x$, $q\gtrless x$).
+\end{proof}
+
+\begin{corollary}\label{cor:aleqn}
+If $a\le n$ then $E(t)\ge E(t_1)+E(t_2)$.
+\end{corollary}
+\begin{proof}
+$\beta(a)\ge\beta_0$ by Lemma~\ref{lem:iia} and $\beta(b)\ge0$ by Lemma~\ref{lem:maj}.
+\end{proof}
+
+\subsection{The CL case}
+\begin{theorem}[CL-step]\label{thm:CL}
+Let $2\le T'$ with $T'+1\le h-1$ and $0\le a\le b$. If $E(T')>0$ then $E(T'+1)\ge E(T')$.
+\end{theorem}
+Iterating, $E(t_1)>0$ implies $E(t)\ge E(t_1)$ for $t_1\le t\le h-1$, which is the CL case of (F).
+
+\begin{proof}
+Put $c=n-2T'-1\ge3$, $\Phi=c-1$, $X_1$ the chain of $T'$ ($X_{1,j}=j(c+j)$) and $Y$ the chain of $T'+1$; then
+$Y_1=\Phi$ and $Y_{j+1}=X_{1,j}+\Phi$. Here $E(T'+1)-E(T')=C(T'+1)-C(T')-C(1)=\beta(a)+\beta(b)-\beta_0$ with
+$\beta=U_Y-U_{X_1}-\pos{\ell-x}$ and $\beta_0=T'(\Phi-2)$.
+If $a\le n$ we are done by Corollary~\ref{cor:aleqn} (applied with $t_2=1$). Let $a>n$. For $x>n$,
+$\beta(x)=u(x-\Phi)-u(x)$ with $u=U_{X_1}$; since consecutive gaps $X_{1,j+1}-X_{1,j}=c+2j+1$ exceed $\Phi$,
+with $p=\#\{X_1\le x\}$ and $m=T'-p$,
+\[
+  \beta(x)=m\Phi+\pos{X_{1,p}+\Phi-x}.
+\]
+The hypothesis $E(T')>0$ reads $u(a)+u(b)>S_1:=T'(T'-1)(3c+2T'-7)/6$. Let $k=\#\{X_1>b\}\le m$; then $\beta(b)\ge k\Phi$
+and $u(b)\le V(k)$, where $V(q)=u(X_{1,T'-q})=q(q+1)(3c+6T'-4q+1)/6$; and $u(a)=V(m)-m\alpha$ with $\alpha=a-X_{1,p}$.
+If $(m+k)\Phi\ge T'\Phi-2T'$ we are done. Otherwise $r=T'-m-k\ge1$ and $(c-1)r>2T'$, and it suffices that
+$Q=S_1-V(m)-V(k)+m(2T'-(r-1)\Phi)\ge0$: then $\alpha<(V(m)+V(k)-S_1)/m$ forces
+$m\Phi+(\Phi-\alpha)+k\Phi\ge T'\Phi-2T'$. Writing $6Q=A_0+cA_1$ with
+$A_1=3[(T'-m)(T'-m-1)+k(2m-k-1)]\ge0$, and substituting $cr=r+2T'+e$ ($e\ge1$), $T'=m+k+r$, $m=k+\mu$, the quantity
+$6rQ$ becomes a polynomial with non-negative coefficients (cases $k\ge1$ and $k=0$; script \texttt{clstep\_proof.py}).
+% [REVIEW] expand this argument in full (in particular the step "it suffices that Q>=0").
+\end{proof}
+
+\subsection{The CC case}
+By Corollary~\ref{cor:aleqn} we may assume $a>n$. Let $t_2\le t_1$.
+\begin{theorem}[(W)]\label{thm:W}
+For $2\le t_2\le t_1$, $t=t_1+t_2\le h-1$ and all $x\ge n$: $S_2\,\beta(x)\ge\beta_0\,U_{X_2}(x)$, where
+$S_2=\sum X_2-t_2(n-2)=U_{X_2}(n)$.
+\end{theorem}
+\begin{corollary}
+If $a>n$ and $E(t_1),E(t_2)>0$ then $E(t)>E(t_1)+E(t_2)$.
+\end{corollary}
+\begin{proof}
+$E(t_2)>0$ means $U_{X_2}(a)+U_{X_2}(b)>S_2$ (for $a\ge\ell$, $E(t_2)=U_{X_2}(a)+U_{X_2}(b)-S_2$). By (W),
+$\beta(a)+\beta(b)\ge\frac{\beta_0}{S_2}(U_{X_2}(a)+U_{X_2}(b))>\beta_0$. (If $t_2=1$ then $E(t_2)=0$.)
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:W} (sketch with certificates)]
+1. Since $U_S(x)=\max_q\sum_{i>q}(S_i-x)$, with $p_i=\#\{X_{i,\cdot}\le x\}$:
+$\beta(x)\ge\beta_0-K(p_1,p_2)+\pos{Y_{p_1+p_2}-x}$, where
+$K(q_1,q_2)=q_1q_2(n+q_1+q_2-2t)-t_2q_1(q_1+1)-t_1q_2(q_2+1)$ is the sum of the $q_1+q_2$ smallest elements of $Y$
+minus the $q_1$ smallest of $X_1$ and the $q_2$ smallest of $X_2$ ($K(t_1,t_2)=\beta_0$).
+2. With $d=t_1-t_2$: $X_{1,p}=X_{2,p}-2dp$ and $X_{1,p+d}=X_{2,p}+d(n-1-t)$, which give $p_2\le p_1\le p_2+d$.
+3. Cells with $2\le p_2=s\le t_2-1$: $U_{X_2}(x)\le W_2(s)=U_{X_2}(X_{2,s})$, and
+$S_2K(s+j,s)\le\beta_0(S_2-W_2(s))$ for $0\le j\le d$; after $t_1=t_2+j+\delta$, $n=2t+2+e$, $t_2=s+1+\alpha$,
+$s=2+\sigma'$ all coefficients are non-negative.
+4. First cell $x\in[n,X_{2,2})$: $U_{X_2}(x)=S_2-(t_2-1)(x-n)$ and $K(p,1)-(Y_{p+1}-n)=-t_2(p-1)(p+2)\le0$. With
+$\sigma''=\beta_0(t_2-1)-S_2$: if $\sigma''\ge0$ the bound is immediate; $\sigma''<0$ forces $e=n-2t-2\in\{0,1\}$; $e=0$
+gives $\beta_0=0$; $e=1$ needs $\beta_0(t_2-1)(Y_{p+1}-n)\ge S_2K(p,1)$, a polynomial with non-negative coefficients.
+(Script \texttt{Pproof.py}.)
+% [REVIEW] this is the most delicate part of (F): check the index bounds in step 2, the cell decomposition
+% (which cells exist, including p_2 = t_2), and that step 1 is applied with the correct p_1, p_2.
+\end{proof}
+
+Together, the CL and CC cases prove (F).
+
+% ===========================================================================
+\section{Proof of (Z)}\label{sec:Z}
+
+Now $(a,b)$ are the multipliers of Section~\ref{sec:key} and $s=0$.
+
+\paragraph{Star part.} The star values are $n-2z$ and $2n-2z-2\le2n-4$. For $n\ge37$ one checks $b\ge2n-4$ for all
+$k\le h$, so $g\le0$ at all star values and $S(z,0)\le0$. For $n<37$ the inequality is checked by computer (all $k,z$;
+program \texttt{zall.c}). % [REVIEW] verify the claim b >= 2n-4 for n >= 37 and all k <= h by hand.
+
+\paragraph{Chain part: reduction.} Write $z=h-\delta$. The chain values are $y_i=f(i+\delta)-f(\delta)$ with
+$f(u)=u^2$ ($n$ odd) or $u(u-1)$ ($n$ even). One has $C(h,0)=0$ (checked symbolically in each case), and
+$C(z,0)\le0$ is equivalent to $\Phi(\delta)\ge0$, where
+\[
+\Phi(\delta)=\sum_{s=1}^{j}\min\bigl(w(\delta),X_s\bigr)+T_2(\delta)-a\delta,
+\qquad w(\delta)=\delta^2\ (n\text{ odd}),\ \delta(\delta-1)\ (n\text{ even}),
+\]
+$T_2(\delta)=\sum_i\min\bigl(2\delta i,\,a-y_i(0)\bigr)$ over the $i$ with $y_i(0)<a$ and $i\le h-\delta$ (terms beyond
+the cap count as $a-y_i(0)$), and, with $H=h-j$:
+\begin{itemize}
+\item $n$ odd, $k$ odd: $a=j(j+1)$, $X_s=s(2H+s)$, $T_2$ over $i\le j$, $H\ge j+1$;
+\item $n$ odd, $k$ even: $a=j^2$, $X_s=s(2H+s)-H$, $T_2$ over $i\le j-1$, $H\ge j$;
+\item $n$ even: $a=j(j+1)$, $X_s=s(2H+s-1)$, $T_2$ over $i\le j$, $H\ge j+1$.
+\end{itemize}
+This reduction was checked exactly for all $n<260$, all $k$ and $z$ (\texttt{redcheck.py}).
+% [REVIEW] give the derivation of the reduction in full.
+
+Since $T_2$ is a minimum over initial segments $m_2$, $\Phi=\psi_{m_2}$ for the actual $m_2\le\min(j,h-\delta)$, where
+$\psi_{m_2}(\delta)=T_1(\delta)-B\delta+R$, $B=a-m_2(m_2+1)$, $R=\sum_{i>m_2}(a-y_i(0))$. It suffices to show
+$\psi_{m_2}\ge0$ at every integer $\delta\in[0,h-\max(m_2,1)]$. On each piece $X_s\le w\le X_{s+1}$ the function
+$\psi_{m_2}$ is a convex quadratic in $\delta$, and the kinks between pieces are concave; hence on an interval its minimum
+is attained at an endpoint or at the vertex of a piece containing its own vertex.
+\begin{itemize}
+\item Right end $\delta=h-m_2$ (or $h-1$): the exact margin $M(h-m_2)+S(m_2)$ (resp.\ $a$, $j^2$) dominates the loss
+from unsaturated terms, which is at most $\sum_t t(2D+t)$ ($n$ even: $t(2D+t-1)$); identities checked symbolically.
+\item $n$, $k$ odd: at the vertex of piece $0$, $4jR-B^2=r(r-1)E\ge0$ ($r=j-m_2$). Pieces $s\ge1$: for $s\le1.5u$
+($u=j-s$) a bound with $H=j+1$ holds by a positivity substitution (one AM--GM pair); for $s\ge1.5u$ a bound using the
+upper end of the piece holds by an S-procedure with $\lambda=s(s-j/2)/j$.
+\item $n$ odd with $k$ even, and $n$ even: on piece $0$, on integers,
+$\psi_0=j(\delta-r)(\delta-r-1)+r(r+1)\delta-S(r)$ (resp.\ $\psi_0=j(\delta-r)(\delta-r-1)+r(r-1)(\delta-(r+1)/3)$),
+which is $\ge0$ at every integer; the real argument starts at $\delta_L=\max(\delta_1,r+1)$, where $\psi(\delta_L)\ge0$ is
+checked directly. Vertices of pieces $s\ge1$: a bound $V_2\ge\lambda g$ with $\lambda=s/4$ ($s\ge2$), $\lambda=1$ ($s=1$),
+each certified by a Bernstein substitution $r=r_{\max}\tau/(1+\tau)$ and AM--GM pairs; $j=2$ is a finite check.
+\end{itemize}
+(Scripts \texttt{zoo\_proof.py}, \texttt{zrest\_proof.py}, \texttt{amgm.py}.) Independently, (Z) was checked
+numerically for all $n\le2000$, all $k\le h$ and $z\le h$ (\texttt{zall.c}, $666{,}666{,}998$ checks).
+% [REVIEW] Section 7 is the least written-out part. Each certificate must be stated with its exact parameter range
+% (endpoints of the Bernstein substitutions, the cases s = 1 and j = 2), and the "minimum at ends or vertices" claim
+% must be justified, including how integrality is used on piece 0.
+
+With (T), (F) and (Z), Proposition~\ref{prop:ind} gives the Key Lemma, and Proposition~\ref{prop:keyimpliesDk} gives
+Theorem~\ref{thm:Dk} and the inequality in Theorem~\ref{thm:main}.
+
+% ===========================================================================
+\section{Uniqueness}\label{sec:unique}
+
+Suppose $\TTI(T)=\TTI(P_n)$. By Theorem~\ref{thm:Dk} and Lemma~\ref{lem:sumDk}, $D_k(T)=D_k(P_n)$ for all $k$, in
+particular for $k=1,2$. By Lemma~\ref{lem:phi}, for $v$ in a branch of size $z$,
+$\varphi(v)=\sum_i(n-2t_i)$ with distinct $t_i\in\{1,\dots,z\}$; if the $t_i$ are exactly $z,z-1,\dots,1$ then every
+vertex on the path has exactly one child, so the branch is a path ending at $v$.
+
+\emph{$n=2h+1$.} All terms $n-2t\ge1$, so $\varphi(v)\le\sum_{t=1}^h(n-2t)=h^2$, with equality iff $v$ is the end of a
+branch that is a path of size $h$. As $D_1(P_n)=h^2$, there is such a branch. $D_2(P_n)=2h^2-1$; in any tree the
+second smallest $\varphi$ is $\ge1$ (only the centroid can have $\varphi=0$ when $n$ is odd), so the second largest
+$\varphi$ must equal $h^2$, which inside the first path branch is impossible (values there are $i^2\le(h-1)^2$). Hence
+there is a second path branch of size $h$, and $T=P_n$.
+
+\emph{$n=2h$.} Now the term with $t=h$ vanishes, so $\varphi(v)\le h(h-1)$ with equality iff $v$ ends a path branch of
+size $h-1$ or $h$. $D_2(P_n)=2h(h-1)$ forces the two largest values to equal $h(h-1)$ (attained in two different path
+branches, as a path branch has a single leaf) and the second smallest value to be $0$, which requires a branch of size
+exactly $h$ (a second vertex with $\sigma=\sigma(c)$). The branch sizes add up to $n-1=2h-1$, so the two path branches
+have sizes $h$ and $h-1$, and $T=P_n$.
+% [REVIEW] the n odd case: confirm that the second smallest phi is >= 1 and that this already forces D_2 equality
+% to need the second largest equal to h^2 (we use D_2 = (top two) - (bottom two) with bottom two >= 0 + 1).
+
+As a check, no non-path tree with $n\le14$ attains both $D_1(P_n)$ and $D_2(P_n)$ (\texttt{uniq12.py}).
+
+% ===========================================================================
+\section{The hitting time index of trees}\label{sec:HT}
+
+\begin{lemma}\label{lem:HTtree}
+For every tree $T$ on $n$ vertices and $u,v\in V$: $H(u,v)+H(v,u)=2(n-1)d(u,v)$ and
+$H(u,v)-H(v,u)=2(\sigma(v)-\sigma(u))$. Consequently
+\[
+\max\{H(u,v),H(v,u)\}=(n-1)d(u,v)+|\sigma(u)-\sigma(v)|,\qquad \HT(T)=(n-1)W(T)+\TTI(T).
+\]
+\end{lemma}
+\begin{proof}
+The first identity is the commute time identity $H(u,v)+H(v,u)=2mR(u,v)$~\cite{CRRST} with $m=n-1$ and effective
+resistance $R=d$ in a tree. By Tetali's formula~\cite{Tetali},
+\[
+  H(u,v)=\tfrac12\sum_x\deg(x)\bigl(R(u,v)+R(v,x)-R(u,x)\bigr),
+\]
+so $H(u,v)-H(v,u)=\sum_x\deg(x)\bigl(d(v,x)-d(u,x)\bigr)$. In a tree, for any root $r$,
+$\sum_x\deg(x)d(r,x)=\sum_{xy\in E}(d(r,x)+d(r,y))=2\sigma(r)-(n-1)$, since each edge joins vertices at distances $q$ and
+$q+1$ from $r$ and each $x\ne r$ is the farther end of exactly one edge. This gives the second identity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:HT}]
+By Lemma~\ref{lem:HTtree}, $\HT(T)=(n-1)W(T)+\TTI(T)$. Both terms are maximised by $P_n$, uniquely
+(\cite{EJS} for $W$; Theorem~\ref{thm:main} for $\TTI$).
+\end{proof}
+
+For example $\HT(P_4)=3\cdot10+8=38$, and in general $\HT(P_n)=(n-1)\binom{n+1}{3}+\TTI(P_n)$, which agrees with the
+formula in~\cite{TPP}. We verified the identity of Lemma~\ref{lem:HTtree} independently, computing hitting times by
+solving the defining linear systems: in exact rational arithmetic for all $94$ trees with $n\le9$, in floating point
+(maximal relative deviation $2.5\cdot10^{-14}$) for all $32{,}413$ trees with $10\le n\le16$ and for $160$ random trees with
+$n\in\{30,60,100,150\}$; in the same runs, every non-path tree with $n\le16$ has $\HT(T)<\HT(P_n)$
+(\texttt{ht\_identity\_check.py}).
+
+% ===========================================================================
+\section{Computer-assisted steps and numerical verification}\label{sec:computer}
+
+All scripts are in the ancillary directory \texttt{anc/}. The exact checks (sympy, rational arithmetic) are:
+\begin{itemize}
+\item \texttt{E\_sym.py}: identity (E) in the four parity cases.
+\item \texttt{maj\_case1.py}, \texttt{maj\_case2.py}: Lemma~\ref{lem:maj}.
+\item \texttt{clstep\_proof.py}: Theorem~\ref{thm:CL}.
+\item \texttt{Pproof.py}: Theorem~\ref{thm:W}.
+\item \texttt{zoo\_proof.py}, \texttt{zrest\_proof.py}, \texttt{amgm.py}: the chain part of (Z).
+\item \texttt{redcheck.py}: the reduction in Section~\ref{sec:Z}, exactly, for $n<260$.
+\end{itemize}
+Independent numerical evidence:
+\begin{itemize}
+\item \texttt{treeA.c}: Theorem~\ref{thm:main} for all trees with $n\le20$ ($823{,}065$ trees at $n=20$), the path
+being the unique maximiser.
+\item \texttt{dkdp.c}: an exact dynamic programme over rooted trees at a centroid computing $\max_TD_k(T)$, in 64-bit
+integer arithmetic (\texttt{long long}). Run as \texttt{dkdp 4 100}, it reports $\max_TD_k(T)=D_k(P_n)$ for all $k$ and
+every $n$ with $4\le n\le100$ (for $n\le3$ the path is the only tree); the run took about 27 minutes (GCC 16.2,
+MinGW-w64, Windows). Hence Theorem~\ref{thm:Dk}, and with it the inequality of Theorem~\ref{thm:main}, holds for
+$n\le100$ independently of the proof.
+\item \texttt{zall.c}: (Z) for $n\le2000$.
+\item \texttt{ht\_identity\_check.py}: Lemma~\ref{lem:HTtree} and Corollary~\ref{cor:HT} (Section~\ref{sec:HT}).
+\end{itemize}
+% [REVIEW] re-run every script from a clean checkout before submission; record versions (Python, sympy, compiler).
+
+% ===========================================================================
+\section{Formalisation in Lean}\label{sec:lean}
+
+Theorem~\ref{thm:main} has been formalised in Lean~4 with Mathlib (Lean \texttt{v4.37.0-rc1}, Mathlib tag
+\texttt{v4.37.0-rc1}). The main theorems, in the file \texttt{TTI/Main.lean} (with \texttt{variable \char`\{n :} $\mathbb{N}$\texttt{\char`\}}),
+are, verbatim:
+\begin{alltt}
+theorem A_le_path (T : SimpleGraph (Fin n)) (hT : T.IsTree) :
+    A T \(\leq\) A (SimpleGraph.pathGraph n)
+
+theorem A_eq_path_iff (T : SimpleGraph (Fin n)) (hT : T.IsTree) :
+    A T = A (SimpleGraph.pathGraph n) \(\leftrightarrow\) Nonempty (T \(\simeq\)g SimpleGraph.pathGraph n)
+\end{alltt}
+with the definitions (file \texttt{TTI/Defs.lean})
+\begin{alltt}
+noncomputable def sigma (T : SimpleGraph (Fin n)) (v : Fin n) : \(\mathbb{Z}\) :=
+  \(\sum\) x, (T.dist v x : \(\mathbb{Z}\))
+def sumAbs (f : Fin n \(\to\) \(\mathbb{Z}\)) : \(\mathbb{Z}\) :=
+  \(\sum\) u, \(\sum\) v \(\in\) Ioi u, |f u - f v|
+noncomputable def A (T : SimpleGraph (Fin n)) : \(\mathbb{Z}\) := sumAbs (sigma T)
+\end{alltt}
+Thus \texttt{A T} is $\sum_{u<v}|\sigma(u)-\sigma(v)|=\TTI(T)$, with $\sigma$ defined through Mathlib's graph distance
+\texttt{SimpleGraph.dist}; \texttt{T.IsTree} is Mathlib's notion (connected and acyclic, so in particular $n\ge1$),
+\texttt{SimpleGraph.pathGraph n} is the path on \texttt{Fin n}, and \texttt{$\simeq$g} is graph isomorphism.
+There is no restriction on $n$ and no hypothesis besides \texttt{T.IsTree}; trees on other vertex sets reduce to
+\texttt{Fin n} because \texttt{A} is invariant under isomorphism (also proved).
+The project builds with \texttt{lake build} without \texttt{sorry}, and \texttt{\#print axioms} for both theorems
+reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The formalisation follows this paper for the reduction to $D_k$, the Key Lemma, the induction over rooted subtrees
+and (F), but three steps were proved differently in Lean. (T) uses $\sum_iy_i\ge(c-1)M$ directly instead of the
+concavity argument. The chain part of (Z) is proved by an induction on $j$ with $H=h-j$ fixed, which needs no
+certificates. The star part of (Z) uses $b\ge2n-4$ for $n\ge28$ and a kernel-checked finite computation for $n<28$.
+Uniqueness uses only $D_2(T)=D_2(P_n)$, via two vertices at distance $n-1$.
+% [REVIEW-LEAN] the Lean proofs of (T), the chain part of (Z) and uniqueness are simpler than Sections 4, 7 and 8;
+% consider replacing those sections by the Lean arguments (see lean/COMPILE_STATUS.md, rounds 5, 7 and 8).
+The closed form of $\TTI(P_n)$ quoted in the introduction is not part of the formalisation (it is taken from~\cite{TPP}
+and checked numerically). The formalisation was carried out and compiled on the author's own machine with AI
+assistance (Section~\ref{sec:ai}). The Lean sources are available at \url{https://github.com/xbz123/tti-tree-conjecture}.
+% [CONFIRM] (1) paste the exact Lean statements of the two theorems and check that the Lean definition of A
+% matches TTI as defined here (including the range of n); (2) re-run `lake build` and `#print axioms` from a clean
+% checkout; (3) add the repository URL / archive DOI.
+% [OPTIONAL] Corollary 1.3 (HT) is not formalised.
+
+% ===========================================================================
+\section{Related work}
+
+The quantity $\TTI$ was introduced by Azari~\cite{Azari}, who computed it for paths and stars. The decomposition
+$\HT=m\,\mathrm{Kf}+A$ and the question answered here are from~\cite{TPP}; the hitting time index is from~\cite{Pal25},
+see also~\cite{PS25}. In~\cite{PTWP} it is shown that the maximum of $\HT$ over connected graphs on $n$ vertices has
+order $n^5$ and that lollipop graphs reach the order $n^5$; the conjecture of~\cite{Pal25} that the path is the
+maximiser among all connected graphs is disproved there with $L(6,4)$, and it is remarked in passing that the path
+seems to attain the maximum among trees, which is Corollary~\ref{cor:HT}. Closed formulas for $\HT$ of bi-stars and
+broom graphs were given by He, Mao, Furtula and Zhang~\cite{HMFZ}, and further formulas for broom graphs
+in~\cite{Pal26,OPP26}. Palacios and Petojevi\'c~\cite{PP26} showed that moving the attachment point of a pendant path
+in a tree increases $\HT$ under a suitable hypothesis, which gives families of trees on which $\HT$ increases as the
+number of pendant vertices decreases; they present this as support for the conjecture that the path maximises $\HT$
+among trees. A public GitHub issue of an automated research project
+(the-omega-institute/trureturing, issue \#34417, 26 November 2026) states that a Lean proof of the tree version for
+$\HT$ had been obtained and was awaiting publication; we have not seen that proof. For the Wiener index of trees
+see~\cite{EJS,DEG}.
+% [REVIEW] redo the literature search for "transmission irregularity", "status irregularity" and related indices of
+% trees; earlier searches (27 Nov 2026) found no proof of Theorem 1.1, but paywalled journals were not searched fully.
+
+% ===========================================================================
+\section{Use of AI tools}\label{sec:ai}
+
+The proof in this paper was found with substantial help from an AI system (Claude, Anthropic), which carried out the
+exploratory computations, proposed the reduction to the Key Lemma and the induction scheme, produced the polynomial
+certificates and the scripts, and drafted the text and the Lean formalisation. The main theorems are machine-checked
+in Lean (Section~\ref{sec:lean}); the author takes full responsibility for the content. AI systems are not
+listed as authors, in accordance with arXiv's policy. % [CONFIRM] adapt to the target journal's AI policy.
+% [CONFIRM] state which parts the author checked by hand; add acknowledgements if any.
+
+% ===========================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Azari} M.~Azari, \emph{A new measure for transmission irregularity extent of graphs}, Commun.\ Comb.\ Optim.\ \textbf{10}
+(2025), no.~4, 1017--1037, doi:10.22049/cco.2024.28950.1791.
+
+\bibitem{CRRST} A.~K.~Chandra, P.~Raghavan, W.~L.~Ruzzo, R.~Smolensky, P.~Tiwari, \emph{The electrical resistance of a
+graph captures its commute and cover times}, Comput.\ Complexity \textbf{6} (1996/97), 312--340.
+
+\bibitem{DEG} A.~A.~Dobrynin, R.~Entringer, I.~Gutman, \emph{Wiener index of trees: theory and applications}, Acta Appl.\
+Math.\ \textbf{66} (2001), 211--249.
+
+\bibitem{EJS} R.~C.~Entringer, D.~E.~Jackson, D.~A.~Snyder, \emph{Distance in graphs}, Czechoslovak Math.\ J.\
+\textbf{26} (1976), 283--296.
+
+\bibitem{HMFZ} M.~He, Y.~Mao, B.~Furtula, X.~Zhang, \emph{Hitting time index of trees}, J.\ Math.\ Chem.\ \textbf{64}
+(2026), no.~1, Paper No.~7, doi:10.1007/s10910-025-01767-0.
+
+\bibitem{OPP26} S.~Orli\'c, J.~L.~Palacios, A.~Petojevi\'c, \emph{Hitting time index for broom graphs}, AppliedMath
+\textbf{6} (2026), no.~6, Paper No.~93, doi:10.3390/appliedmath6060093.
+
+\bibitem{Pal25} J.~L.~Palacios, \emph{A new probabilistic molecular index}, MATCH Commun.\ Math.\ Comput.\ Chem.\
+\textbf{93} (2025), 499--507.
+
+\bibitem{Pal26} J.~L.~Palacios, \emph{On the hitting time index of broom graphs}, Mathematics \textbf{14} (2026), no.~9,
+Paper No.~1508, doi:10.3390/math14091508.
+
+\bibitem{PP26} J.~L.~Palacios, A.~Petojevi\'c, \emph{An edge operation that increases the hitting time index of trees},
+Mathematics \textbf{14} (2026), no.~14, Paper No.~2525, doi:10.3390/math14142525.
+
+\bibitem{PS25} J.~L.~Palacios, A.~Santamar\'ia, \emph{Some new results for the hitting time index}, MATCH Commun.\
+Math.\ Comput.\ Chem.\ \textbf{94} (2025), 427--445.
+
+\bibitem{PTWP} J.~L.~Palacios, S.~Tamura, J.~Wiberg, A.~Petojevi\'c, \emph{The hitting time index: bounds, a sharp
+threshold, the proof of a conjecture and the disproof of another conjecture}, arXiv:2611.34295 (2026).
+
+\bibitem{TPP} S.~Tamura, J.~L.~Palacios, A.~Petojevi\'c, \emph{A decomposition of the hitting time index using the
+Kirchhoff index and an asymmetry term}, arXiv:2610.05663 (2026).
+
+\bibitem{Tetali} P.~Tetali, \emph{Random walks and the effective resistance of networks}, J.\ Theoret.\ Probab.\
+\textbf{4} (1991), 101--109.
+
+\end{thebibliography}
+
+\end{document}
