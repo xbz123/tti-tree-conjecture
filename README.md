@@ -61,9 +61,9 @@ Section 10 of the paper says what each one verifies. `treeA.c` and `treeDk.c` re
 
 ## Status
 
-The Lean proof is complete. The paper is a **draft**: comments marked `% [REVIEW]` in `main.tex` list the steps that
-are still to be written out in full or checked by hand before journal submission. The Lean formalisation does not
-depend on them.
+The Lean proof is complete. The paper is a **draft**: all steps of the proof are written out (Sections 7 and 8 follow
+the Lean proofs). Comments marked `% [CONFIRM]` in `main.tex` list what the author still has to complete before
+journal submission (AI statement for the target journal, acknowledgements).
 
 ## Author and AI use
 

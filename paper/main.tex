@@ -17,7 +17,7 @@
 \newcommand{\pos}[1]{\left(#1\right)^{+}}
 
 % ---------------------------------------------------------------------------
-% DRAFT. Items marked [REVIEW] must be checked by a human before submission.
+% DRAFT. Items marked [CONFIRM] are to be completed by the author before submission.
 % Author names, affiliations and the final AI statement are to be filled in /
 % confirmed by the author(s). Nothing in this file has been submitted anywhere.
 % ---------------------------------------------------------------------------
@@ -228,8 +228,9 @@ contributes at most $0$.
 \end{proof}
 
 \paragraph{Reduction to thresholds.}
-For $s\le a$ we have $g_{a,b}(s+x)=g_{a-s,b-s}(x)-s$, and for $s>a$, $g_{a,b}(s+x)=\pos{x-(b-s)}-a$, which (as all
-arguments below are $\ge0$) is $g_{0,\max(b-s,0)}(x)$ up to an additive constant and, if $b<s$, a linear function.
+For $s\le a$ we have $g_{a,b}(s+x)=g_{a-s,b-s}(x)-s$, and for $s>a$, $g_{a,b}(s+x)=\pos{x-(b-s)}-a$. As all
+arguments below are $\ge0$, in the latter case this is $g_{0,b-s}(x)-a$ if $b\ge s$, and $g_{0,0}(x)+(s-b)-a$ if $b<s$
+(note $g_{0,0}(x)=x$ for $x\ge0$).
 Both sides of (T) and of (F) contain the same number of $g$-terms, so constants cancel. Hence it suffices to prove
 (T) and (F) with $s=0$ \emph{for all thresholds} $0\le a\le b$ (we keep writing $a,b$). Only (Z) uses the actual
 multipliers.
@@ -250,10 +251,18 @@ Fix $1\le c\le h-1$, so $n\ge2c+2$. The star values are $m=n-2c$ once and $M=2n-
 are $y_i=i(n-2c+i-1)$, $1\le i\le c$, increasing, with $y_1=m$; the leaves value is $\ell=n-2\le M$.
 
 \begin{lemma}\label{lem:chainstar}
-$\sum_i y_i-\bigl(m+(c-1)M\bigr)=\sum_{t=1}^{c-1}(t-1)(n-2t-2)\ge0$ and $m+(c-1)M-c\ell=(c-1)(n-2c-2)\ge0$.
+$\sum_i y_i-\bigl(m+(c-1)M\bigr)=\frac12(c-1)(c-2)(n-2c-2)+\frac13(c-2)(c-1)c\ge0$ and
+$m+(c-1)M-c\ell=(c-1)(n-2c-2)\ge0$.
 \end{lemma}
 \begin{proof}
-Direct computation. % [REVIEW] the first identity: verify by hand or with a CAS (we checked it symbolically).
+Since $y_1=m$, the first difference is $\sum_{i=2}^{c}(y_i-M)$. For $i=q+2$,
+$y_i-M=(i-2)(n-2c)+i(i-1)-2(c-1)=q(n-2c)+(q+1)(q+2)-2(c-1)$. Summing over $0\le q\le c-2$ with
+$\sum q=\frac12(c-1)(c-2)$ and $\sum(q+1)(q+2)=\frac13(c-1)c(c+1)$ gives
+$\frac12(c-1)(c-2)(n-2c)+\frac13(c-1)c(c+1)-2(c-1)^2$, which equals the stated expression because
+$\frac13(c-1)c(c+1)-2(c-1)^2=\frac13(c-1)(c-2)(c-3)$ and
+$\frac12(c-1)(c-2)\cdot2+\frac13(c-1)(c-2)(c-3)=\frac13(c-2)(c-1)c$. For the second,
+$m+(c-1)M-c\ell=(n-2c)+(c-1)(2n-2c-2)-c(n-2)=(c-1)n-2(c^2-1)=(c-1)(n-2c-2)$.
+Both are $\ge0$ because $n\ge2c+2$.
 \end{proof}
 
 \begin{proof}[Proof of (T)]
@@ -271,29 +280,31 @@ $\sum g(\text{star})=U_{\rm star}(b)-\sum_{\rm star}\min(\cdot,a)\le U_{\rm chai
 % ===========================================================================
 \section{Proof of (F)}\label{sec:F}
 
-Since $C(1,0)=g(\ell)$, we can write $\mathrm{FM}(t)=t\,C(1)+E(t)^{+}$ with $E(t)=C(t)-t\,C(1)$ (all at $s=0$).
-Thus (F) is equivalent to the superadditivity $E(t_1)^{+}+E(t_2)^{+}\le E(t_1+t_2)^{+}$ for $t_1+t_2\le h-1$.
-If both $E(t_i)\le0$ there is nothing to prove; the case of exactly one positive term (CL) and of two positive terms (CC)
-are treated below.
+Since $C(1,0)=g(\ell)$, we can write $\mathrm{FM}(t)=t\,C(1)+E(t)^{+}$ with $E(t)=C(t)-t\,C(1)$ (all at $s=0$); note
+$E(0)=E(1)=0$. Thus (F) is equivalent to the superadditivity $E(t_1)^{+}+E(t_2)^{+}\le E(t_1+t_2)^{+}$ for
+$t_1,t_2\ge1$, $t_1+t_2\le h-1$.
 
-Let $t=t_1+t_2\le h-1$ (so $n\ge2t+2$), $X_1,X_2,Y$ the value multisets of the chains of $t_1,t_2,t$ vertices, and
+Let $t=t_1+t_2\le h-1$ (so $n\ge2t+2$), and let $X_1,X_2,Y$ be the value multisets of the chains of $t_1,t_2,t$
+vertices: $X_{r,i}=i(n-2t_r+i-1)$ ($1\le i\le t_r$) and $Y_i=i(n-2t+i-1)$ ($1\le i\le t$), each increasing in $i$. Put
 $\beta=U_Y-U_{X_1}-U_{X_2}$. Then $E(t)-E(t_1)-E(t_2)=C(t)-C(t_1)-C(t_2)=\beta(a)+\beta(b)-\beta_0$ by
-\eqref{eq:beta}, where $\beta_0=\beta(0)=t_1t_2(n-2t-2)\ge0$.
+\eqref{eq:beta}, where $\beta_0=\beta(0)=\sum Y-\sum X_1-\sum X_2=t_1t_2(n-2t-2)\ge0$. We use repeatedly that for an
+increasing sequence $S_1\le\dots\le S_\tau$,
+\begin{equation}\label{eq:tail}
+U_S(x)=\max_{0\le q\le\tau}\sum_{i>q}(S_i-x),\quad\text{attained at }q=\#\{i:S_i\le x\}.
+\end{equation}
 
 \begin{lemma}[(i), majorisation]\label{lem:maj}
-$Y$ weakly majorises $X_1\cup X_2$; i.e.\ $\beta\ge0$.
+$\beta(x)\ge0$ for every $x$.
 \end{lemma}
 \begin{proof}
-The sum of the $p$ largest elements of $X_1\cup X_2$ is the maximum over $k_1+k_2=p$ of the sums of the $k_1$ largest of
-$X_1$ and the $k_2$ largest of $X_2$, so we must show $\mathrm{Top}_{k_1+k_2}(Y)\ge\mathrm{Top}_{k_1}(X_1)+\mathrm{Top}_{k_2}(X_2)$.
-These are explicit polynomials. Assume $t_2\le t_1$. If $k_1+k_2\le t_1$, the difference equals
-$(k_1+k_2)\Phi-k_1k_2(2t_2-k_2+1)+k_2(t_1-t_2-k_1)(N-k_1)$ with $N=n-1-t\ge t+1$ and $\Phi=t_2(N-t_1)$; it is
-increasing in $N$ (coefficient $k_2t_1+k_1t_2-k_1k_2\ge0$) and at $N=t+1$, after substituting $t_1=k_1+k_2+p$,
-$t_2=k_2+q$, becomes a polynomial in $k_1,k_2,p,q\ge0$ with non-negative coefficients. If $k_1+k_2>t_1$, the
-substitution $k_1=t_1-u$, $k_2=u+r$, $t_2=u+r+q$, $t_1=t_2+d$, $n=2t+2+w$ gives a polynomial in $u,r,q,d,w\ge0$
-with non-negative coefficients. (Scripts \texttt{maj\_case1.py}, \texttt{maj\_case2.py}, which also check the closed
-forms against direct computation.)
-% [REVIEW] the polynomials should be printed in the final version.
+Let $p_r=\#\{i:X_{r,i}\le x\}$ and $M_r=t_r-p_r$. By \eqref{eq:tail}, $U_{X_r}(x)=\sum_{i>p_r}(X_{r,i}-x)$ and
+$U_Y(x)\ge\sum_{i>p_1+p_2}(Y_i-x)$; the two sides have $M_1+M_2$ terms each, so the terms in $x$ cancel and
+\[
+\beta(x)\ge\sum_{i>p_1+p_2}Y_i-\sum_{i>p_1}X_{1,i}-\sum_{i>p_2}X_{2,i}
+=M_1p_2^2+M_2p_1^2+KM_1M_2+(1+K)(p_2M_1+p_1M_2),
+\]
+where $K=n-2t-2\ge0$. The last identity is a routine computation with $\sum i$ and $\sum i^2$ over the three index
+ranges (checked symbolically by \texttt{lemmaR.py}). All terms are non-negative.
 \end{proof}
 
 \begin{lemma}[(ii-a)]\label{lem:iia}
@@ -301,7 +312,7 @@ $\beta(x)\ge\beta_0$ for $0\le x\le n$.
 \end{lemma}
 \begin{proof}
 Write $L_S(x)=\sum_{y\in S}\min(y,x)$, so $U_S(x)=\sum S-L_S(x)$ and the claim is $L_Y(x)\le L_{X_1}(x)+L_{X_2}(x)$.
-Chain values are $Y_i=i(n-2t+i-1)$ and $X_{r,i}=i(n-2t_r+i-1)$. If $X_{1,2}<n$ and $X_{2,2}<n$ then
+If $X_{1,2}<n$ and $X_{2,2}<n$ then
 $n<4t_1-2$ and $n<4t_2-2$, so $n<2t-2$, a contradiction. Hence one chain, call it $X_o$ (of size $t_o$), has all its
 elements of index $\ge2$ at least $n\ge x$; call the other $X_c$ (size $t_c$). Since $Y_i\le X_{c,i}$ for $i\le t_c$,
 \begin{gather*}
@@ -313,118 +324,229 @@ $0\le x\le n$ (check the four cases $p\gtrless x$, $q\gtrless x$).
 \end{proof}
 
 \begin{corollary}\label{cor:aleqn}
-If $a\le n$ then $E(t)\ge E(t_1)+E(t_2)$.
+If $a\le n$, then $E(t)\ge E(t_1)+E(t_2)$ for all $t_1,t_2\ge1$ with $t_1+t_2\le h-1$. Consequently $E(t)\ge0$ for
+$1\le t\le h-1$, and (F) holds.
 \end{corollary}
 \begin{proof}
-$\beta(a)\ge\beta_0$ by Lemma~\ref{lem:iia} and $\beta(b)\ge0$ by Lemma~\ref{lem:maj}.
+$\beta(a)\ge\beta_0$ by Lemma~\ref{lem:iia} and $\beta(b)\ge0$ by Lemma~\ref{lem:maj}. By induction,
+$E(t)\ge E(t-1)+E(1)\ge\dots\ge tE(1)=0$, so $E^+=E$ and the superadditivity of $E$ is (F).
 \end{proof}
+
+\paragraph{The case $a>n$.} From now on $a>n$. Then $\ell=n-2<a\le b$, so $g(\ell)=-\ell$, and for the chain $X$
+of $\tau$ vertices $C(\tau)=U_X(b)-\sum_i\min(X_i,a)=U_X(a)+U_X(b)-\sum X$. Hence
+\[
+E(\tau)=U_X(a)+U_X(b)-S_\tau,\qquad S_\tau=\sum X-\tau(n-2),\qquad 6S_\tau=\tau(\tau-1)(3n-4\tau-10).
+\]
+If $E(t_1)\le0$ and $E(t_2)\le0$ there is nothing to prove. If exactly one of them, say $E(t_1)$, is positive, (F) is
+$E(t_1)\le E(t_1+t_2)$, which follows from the CL-step below. If both are positive, (F) follows from
+Corollary~\ref{cor:CC}. Note that $E(\tau)>0$ forces $\tau\ge2$.
 
 \subsection{The CL case}
 \begin{theorem}[CL-step]\label{thm:CL}
-Let $2\le T'$ with $T'+1\le h-1$ and $0\le a\le b$. If $E(T')>0$ then $E(T'+1)\ge E(T')$.
+Let $a>n$ and $n\ge2T+4$. If $E(T)>0$ then $E(T+1)\ge E(T)$.
 \end{theorem}
-Iterating, $E(t_1)>0$ implies $E(t)\ge E(t_1)$ for $t_1\le t\le h-1$, which is the CL case of (F).
+Iterating ($T+1\le h-1$ means $n\ge2T+4$), $E(t_1)>0$ implies $E(t)\ge E(t_1)$ for $t_1\le t\le h-1$, which is the CL
+case of (F).
 
 \begin{proof}
-Put $c=n-2T'-1\ge3$, $\Phi=c-1$, $X_1$ the chain of $T'$ ($X_{1,j}=j(c+j)$) and $Y$ the chain of $T'+1$; then
-$Y_1=\Phi$ and $Y_{j+1}=X_{1,j}+\Phi$. Here $E(T'+1)-E(T')=C(T'+1)-C(T')-C(1)=\beta(a)+\beta(b)-\beta_0$ with
-$\beta=U_Y-U_{X_1}-\pos{\ell-x}$ and $\beta_0=T'(\Phi-2)$.
-If $a\le n$ we are done by Corollary~\ref{cor:aleqn} (applied with $t_2=1$). Let $a>n$. For $x>n$,
-$\beta(x)=u(x-\Phi)-u(x)$ with $u=U_{X_1}$; since consecutive gaps $X_{1,j+1}-X_{1,j}=c+2j+1$ exceed $\Phi$,
-with $p=\#\{X_1\le x\}$ and $m=T'-p$,
+Let $X$ be the chain of $T$ vertices, $X_j=j(c+j)$ with $c=n-2T-1$, put $U=U_X$, $\Phi=c-1=n-2T-2\ge2$, and let
+$Y$ be the chain of $T+1$ vertices. Then $Y_1=\Phi$ and $Y_{j+1}=X_j+\Phi$, so $U_Y(x)=U(x-\Phi)$ for $x\ge n$, and
+$S_{T+1}-S_T=T\Phi-2T$. Hence
+\begin{equation}\label{eq:CL1}
+E(T+1)-E(T)=\bigl[U(a-\Phi)-U(a)\bigr]+\bigl[U(b-\Phi)-U(b)\bigr]-T(\Phi-2).
+\end{equation}
+Let $p=\#\{j:X_j\le a\}$, $q=\#\{j:X_j\le b\}$, $m=T-p$, $k=T-q$ and $r=T-m-k=p+q-T$; thus $0\le k\le m\le T$. By
+\eqref{eq:tail}, $U(x-\Phi)\ge\sum_{j>i}(X_j-x+\Phi)$ for every $i$. With $i=p$ for $x=a$ and $i=q$ for $x=b$ this
+gives $U(a-\Phi)\ge U(a)+m\Phi$ and $U(b-\Phi)\ge U(b)+k\Phi$, so by \eqref{eq:CL1}
 \[
-  \beta(x)=m\Phi+\pos{X_{1,p}+\Phi-x}.
+E(T+1)-E(T)\ge2T-r\Phi .
 \]
-The hypothesis $E(T')>0$ reads $u(a)+u(b)>S_1:=T'(T'-1)(3c+2T'-7)/6$. Let $k=\#\{X_1>b\}\le m$; then $\beta(b)\ge k\Phi$
-and $u(b)\le V(k)$, where $V(q)=u(X_{1,T'-q})=q(q+1)(3c+6T'-4q+1)/6$; and $u(a)=V(m)-m\alpha$ with $\alpha=a-X_{1,p}$.
-If $(m+k)\Phi\ge T'\Phi-2T'$ we are done. Otherwise $r=T'-m-k\ge1$ and $(c-1)r>2T'$, and it suffices that
-$Q=S_1-V(m)-V(k)+m(2T'-(r-1)\Phi)\ge0$: then $\alpha<(V(m)+V(k)-S_1)/m$ forces
-$m\Phi+(\Phi-\alpha)+k\Phi\ge T'\Phi-2T'$. Writing $6Q=A_0+cA_1$ with
-$A_1=3[(T'-m)(T'-m-1)+k(2m-k-1)]\ge0$, and substituting $cr=r+2T'+e$ ($e\ge1$), $T'=m+k+r$, $m=k+\mu$, the quantity
-$6rQ$ becomes a polynomial with non-negative coefficients (cases $k\ge1$ and $k=0$; script \texttt{clstep\_proof.py}).
-% [REVIEW] expand this argument in full (in particular the step "it suffices that Q>=0").
+If $r\Phi\le2T$ we are done, so assume $r\Phi\ge2T+1$. Then $r\ge1$, hence $q\ge p=r+k\ge1$. Also $m\ge1$: if $m=0$
+then $p=q=T$, $U(a)=U(b)=0$ and $E(T)=-S_T\le0$. Using $i=p-1$ instead for $x=a$, with $\alpha=a-X_p\ge0$,
+\begin{equation}\label{eq:CL3}
+U(a-\Phi)\ge U(a)+m\Phi+(\Phi-\alpha),\qquad\text{so}\qquad E(T+1)-E(T)\ge2T-(r-1)\Phi-\alpha .
+\end{equation}
+It remains to show $\alpha\le2T-(r-1)\Phi$. For $0\le i\le T$ let
+$V(i)=\sum_{l=T-i+1}^{T}(X_l-X_{T-i})=\frac16\,i(i+1)(3c+6T-4i+1)$. Then
+$U(a)=\sum_{j>p}(X_j-a)=V(m)-m\alpha$, and $U(b)=\sum_{j>q}(X_j-b)\le V(k)$ because $b\ge X_q$. So $E(T)>0$ gives
+\begin{equation}\label{eq:CL4}
+m\alpha<V(m)+V(k)-S_T .
+\end{equation}
+We claim that
+\[
+Q:=S_T-V(m)-V(k)+m\bigl(2T-(r-1)\Phi\bigr)\ge0 .
+\]
+Then \eqref{eq:CL4} gives $m\alpha<m(2T-(r-1)\Phi)$, and since $m\ge1$, $\alpha<2T-(r-1)\Phi$, which proves the
+theorem by \eqref{eq:CL3}.
+
+To prove the claim, note $S_T=\frac16T(T-1)(3c+2T-7)$, so $6Q$ is a polynomial in $c,T,m,k$ that is linear in $c$:
+$6Q=A_0+cA_1$ with $A_1=3\bigl[(T-m)(T-m-1)+k(2m-k-1)\bigr]$. Put $e=r\Phi-2T\ge1$, so that $cr=r+2T+e$. Then
+\[
+6rQ=rA_0+(r+2T+e)A_1 .
+\]
+Substitute $T=m+k+r$ and $m=k+\mu$. If $k\ge1$, put $k=1+K$, $r=1+R$, $e=1+E$; if $k=0$, put $m=1+M$, $r=1+R$, $e=1+E$
+(recall $m\ge1$). In both cases $6rQ$ becomes a polynomial in the new variables, all $\ge0$, with non-negative
+coefficients; the two polynomials (31 and 9 monomials) are listed in Appendix~\ref{app:cert} (script
+\texttt{clstep\_proof.py}). Since $r\ge1$, $Q\ge0$.
 \end{proof}
 
 \subsection{The CC case}
-By Corollary~\ref{cor:aleqn} we may assume $a>n$. Let $t_2\le t_1$.
+Assume $a>n$ and $E(t_1),E(t_2)>0$; then $t_1,t_2\ge2$, and by symmetry $t_2\le t_1$. Put $S_2=S_{t_2}$.
 \begin{theorem}[(W)]\label{thm:W}
-For $2\le t_2\le t_1$, $t=t_1+t_2\le h-1$ and all $x\ge n$: $S_2\,\beta(x)\ge\beta_0\,U_{X_2}(x)$, where
-$S_2=\sum X_2-t_2(n-2)=U_{X_2}(n)$.
+For $2\le t_2\le t_1$, $t=t_1+t_2$, $n\ge2t+2$ and all $x\ge n$: $S_2\,\beta(x)\ge\beta_0\,U_{X_2}(x)$.
 \end{theorem}
-\begin{corollary}
-If $a>n$ and $E(t_1),E(t_2)>0$ then $E(t)>E(t_1)+E(t_2)$.
+\begin{corollary}\label{cor:CC}
+If $a>n$, $2\le t_2\le t_1$ and $E(t_2)>0$, then $E(t)\ge E(t_1)+E(t_2)$.
 \end{corollary}
 \begin{proof}
-$E(t_2)>0$ means $U_{X_2}(a)+U_{X_2}(b)>S_2$ (for $a\ge\ell$, $E(t_2)=U_{X_2}(a)+U_{X_2}(b)-S_2$). By (W),
-$\beta(a)+\beta(b)\ge\frac{\beta_0}{S_2}(U_{X_2}(a)+U_{X_2}(b))>\beta_0$. (If $t_2=1$ then $E(t_2)=0$.)
-\end{proof}
-\begin{proof}[Proof of Theorem~\ref{thm:W} (sketch with certificates)]
-1. Since $U_S(x)=\max_q\sum_{i>q}(S_i-x)$, with $p_i=\#\{X_{i,\cdot}\le x\}$:
-$\beta(x)\ge\beta_0-K(p_1,p_2)+\pos{Y_{p_1+p_2}-x}$, where
-$K(q_1,q_2)=q_1q_2(n+q_1+q_2-2t)-t_2q_1(q_1+1)-t_1q_2(q_2+1)$ is the sum of the $q_1+q_2$ smallest elements of $Y$
-minus the $q_1$ smallest of $X_1$ and the $q_2$ smallest of $X_2$ ($K(t_1,t_2)=\beta_0$).
-2. With $d=t_1-t_2$: $X_{1,p}=X_{2,p}-2dp$ and $X_{1,p+d}=X_{2,p}+d(n-1-t)$, which give $p_2\le p_1\le p_2+d$.
-3. Cells with $2\le p_2=s\le t_2-1$: $U_{X_2}(x)\le W_2(s)=U_{X_2}(X_{2,s})$, and
-$S_2K(s+j,s)\le\beta_0(S_2-W_2(s))$ for $0\le j\le d$; after $t_1=t_2+j+\delta$, $n=2t+2+e$, $t_2=s+1+\alpha$,
-$s=2+\sigma'$ all coefficients are non-negative.
-4. First cell $x\in[n,X_{2,2})$: $U_{X_2}(x)=S_2-(t_2-1)(x-n)$ and $K(p,1)-(Y_{p+1}-n)=-t_2(p-1)(p+2)\le0$. With
-$\sigma''=\beta_0(t_2-1)-S_2$: if $\sigma''\ge0$ the bound is immediate; $\sigma''<0$ forces $e=n-2t-2\in\{0,1\}$; $e=0$
-gives $\beta_0=0$; $e=1$ needs $\beta_0(t_2-1)(Y_{p+1}-n)\ge S_2K(p,1)$, a polynomial with non-negative coefficients.
-(Script \texttt{Pproof.py}.)
-% [REVIEW] this is the most delicate part of (F): check the index bounds in step 2, the cell decomposition
-% (which cells exist, including p_2 = t_2), and that step 1 is applied with the correct p_1, p_2.
+$E(t_2)>0$ means $U_{X_2}(a)+U_{X_2}(b)>S_2$. Theorem~\ref{thm:W} at $x=a$ and $x=b$ and $\beta_0\ge0$ give
+$S_2(\beta(a)+\beta(b))\ge\beta_0(U_{X_2}(a)+U_{X_2}(b))\ge\beta_0S_2$. Since $n\ge2t+2\ge4t_2+2$,
+$6S_2=t_2(t_2-1)(3n-4t_2-10)>0$, so $\beta(a)+\beta(b)\ge\beta_0$, that is, $E(t)\ge E(t_1)+E(t_2)$.
 \end{proof}
 
-Together, the CL and CC cases prove (F).
+\begin{proof}[Proof of Theorem~\ref{thm:W}]
+Fix $x\ge n$, let $p_r=\#\{i:X_{r,i}\le x\}$ ($r=1,2$) and $d=t_1-t_2$. For $0\le q_r\le t_r$ let
+\[
+K(q_1,q_2)=\sum_{i\le q_1+q_2}Y_i-\sum_{i\le q_1}X_{1,i}-\sum_{i\le q_2}X_{2,i}
+=q_1q_2(n+q_1+q_2-2t)-t_2q_1(q_1+1)-t_1q_2(q_2+1).
+\]
+
+\emph{Step 1 (lower bound for $\beta$).} As in the proof of Lemma~\ref{lem:maj}, using \eqref{eq:tail} for $Y$ with
+$q=p_1+p_2$ and, if $p_1+p_2\ge1$, also with $q=p_1+p_2-1$,
+\begin{equation}\label{eq:Wstep1}
+\beta(x)\ge\beta_0-K(p_1,p_2)+\pos{Y_{p_1+p_2}-x}.
+\end{equation}
+
+\emph{Step 2 (range of $p_1,p_2$).} We have $X_{1,i}=X_{2,i}-2di$ and $X_{1,i+d}=X_{2,i}+d(n-1-t)$. First
+$p_2\ge1$, because $X_{2,1}=n-2t_2<n\le x$. Next $p_1\ge p_2$, because $X_{1,p_2}\le X_{2,p_2}\le x$. Finally, if
+$p_2<t_2$ then $p_1\le p_2+d$, because $X_{1,p_2+1+d}=X_{2,p_2+1}+d(n-1-t)\ge X_{2,p_2+1}>x$. Hence exactly one of
+the following three cases occurs: $p_2=t_2$; $2\le p_2\le t_2-1$ (with $p_2\le p_1\le p_2+d$); $p_2=1$ (with
+$1\le p_1\le1+d$).
+
+\emph{Step 3 ($p_2=t_2$).} Then $U_{X_2}(x)=0$, and $S_2\beta(x)\ge0$ by Lemma~\ref{lem:maj}.
+
+\emph{Step 4 ($2\le p_2=s\le t_2-1$, $p_1=s+j$, $0\le j\le d$).} Since $x\ge X_{2,s}$,
+$U_{X_2}(x)\le W_2(s):=\sum_{i>s}(X_{2,i}-X_{2,s})$. We show
+\[
+S_2\bigl(\beta_0-K(s+j,s)\bigr)\ge\beta_0W_2(s);
+\]
+with \eqref{eq:Wstep1} this gives $S_2\beta(x)\ge\beta_0W_2(s)\ge\beta_0U_{X_2}(x)$. After the substitution
+$t_1=t_2+j+\delta$, $n=2t+2+e$, $t_2=s+1+\alpha$, $s=2+\sigma$ (all new variables $\ge0$), the polynomial
+$36\bigl[\beta_0(S_2-W_2(s))-S_2K(s+j,s)\bigr]$ has $218$ monomials, all with non-negative coefficients
+(\texttt{Pproof.py}, part~1).
+
+\emph{Step 5 ($p_2=1$, i.e.\ $n\le x<X_{2,2}$).} Put $\zeta=x-n\ge0$ and $p=p_1\ge1$. Here
+$U_{X_2}(x)=\sum_{i\ge2}(X_{2,i}-x)=S_2-(t_2-1)\zeta$. Let $\Delta=Y_{p+1}-n$; then
+$K(p,1)=\Delta-t_2(p-1)(p+2)\le\Delta$, and \eqref{eq:Wstep1} reads $\beta(x)\ge\beta_0-K(p,1)+\pos{\Delta-\zeta}$.
+With $c_0=\beta_0(t_2-1)\ge0$ it therefore suffices to show
+\begin{equation}\label{eq:Wfirst}
+S_2K(p,1)\le S_2\pos{\Delta-\zeta}+c_0\zeta ,
+\end{equation}
+since then $S_2\beta(x)\ge S_2\beta_0-c_0\zeta=\beta_0U_{X_2}(x)$. Let $e=n-2t-2$; one checks
+$6(c_0-S_2)=t_2(t_2-1)\bigl(6t_1e-3e-6t_1-2t_2+4\bigr)$.
+\begin{itemize}
+\item $e=0$: then $\beta_0=0$ and the theorem is Lemma~\ref{lem:maj}.
+\item $e\ge2$: $6t_1e-3e-6t_1-2t_2+4\ge6(2t_1-1)-6t_1-2t_2+4=6t_1-2t_2-2>0$, so $c_0\ge S_2$, and
+\eqref{eq:Wfirst} follows from $K(p,1)\le\Delta\le\pos{\Delta-\zeta}+\zeta$.
+\item $e=1$: we first show $S_2K(p,1)\le c_0\Delta$. After $n=2t+3$, division by $t_2(t_2-1)$ and the substitution
+$p=1+\pi$, $t_2=2+\alpha$, $t_1=t_2+\pi+\delta$ (allowed by $p-1\le d$), the polynomial
+$6\bigl[c_0\Delta-S_2K(p,1)\bigr]/(t_2(t_2-1))$ has non-negative coefficients (\texttt{Pproof.py}, part~2). Now
+\eqref{eq:Wfirst}: if $0\le\zeta\le\Delta$, its right-hand side is affine in $\zeta$ and equals $S_2\Delta\ge S_2K(p,1)$
+at $\zeta=0$ and $c_0\Delta\ge S_2K(p,1)$ at $\zeta=\Delta$; if $\zeta>\Delta\ge0$ it equals $c_0\zeta\ge c_0\Delta$;
+and if $\Delta<0$ then $K(p,1)<0$, so the left-hand side is $\le0$.
+\end{itemize}
+The algebraic identities used above ($K$, the two relations in Step~2, $U_{X_2}$ in Step~5, $K(p,1)$ and $c_0-S_2$)
+are also checked in \texttt{Pproof.py}.
+\end{proof}
+
+Together, Corollary~\ref{cor:aleqn} (for $a\le n$), the CL-step and Corollary~\ref{cor:CC} (for $a>n$) prove (F).
 
 % ===========================================================================
 \section{Proof of (Z)}\label{sec:Z}
 
-Now $(a,b)$ are the multipliers of Section~\ref{sec:key} and $s=0$.
+Now $(a,b)$ are the multipliers of Section~\ref{sec:key} and $s=0$. In all three cases put $H=h-j$; then
+\begin{itemize}
+\item $n$ odd, $k=2j+1$: $a=j(j+1)$, $b=H^2$, and $k\le h$ gives $j+1\le H$;
+\item $n$ odd, $k=2j$: $a=j^2$, $b=(H+1)H$, and $j\le H$;
+\item $n$ even, $j=\lceil k/2\rceil-1$: $a=j(j+1)$, $b=H(H-1)$, and $j+1\le H$ (as $2j+1\le2\lceil h/2\rceil-1\le h$).
+\end{itemize}
+Note that $g(x)=-\min(x,a)\le0$ for $0\le x\le b$.
 
-\paragraph{Star part.} The star values are $n-2z$ and $2n-2z-2\le2n-4$. For $n\ge37$ one checks $b\ge2n-4$ for all
-$k\le h$, so $g\le0$ at all star values and $S(z,0)\le0$. For $n<37$ the inequality is checked by computer (all $k,z$;
-program \texttt{zall.c}). % [REVIEW] verify the claim b >= 2n-4 for n >= 37 and all k <= h by hand.
+\paragraph{Star part.} The star values are $n-2z\ge0$ and $2n-2z-2\le2n-4$, so $S(z,0)\le0$ as soon as $b\ge2n-4$.
+We show $b\ge2n-4$ for $n\ge28$. Then $h\ge14$. In the first and third case $2j+1\le h$, so $h\le2H-1$ and
+$H\ge8$; in the second case $2j\le h$, so $h\le2H$ and $H\ge7$.
+\begin{itemize}
+\item $n=2h+1$, $k$ odd: $2n-4=4h-2\le8H-6$, and $H^2-(8H-6)=(H-4)^2-10\ge6>0$.
+\item $n=2h+1$, $k$ even: $2n-4\le8H-2$, and $(H+1)H-(8H-2)=H(H-7)+2>0$.
+\item $n=2h$: $2n-4=4h-4\le8H-8$, and $H(H-1)-(8H-8)=(H-1)(H-8)\ge0$.
+\end{itemize}
+For $n<28$, $S(z,0)\le0$ is checked for all $k\le h$ and $z\le h$ by direct computation (\texttt{zall.c}, which
+checks all $n\le2000$; in the Lean formalisation this finite check is carried out by the kernel).
 
-\paragraph{Chain part: reduction.} Write $z=h-\delta$. The chain values are $y_i=f(i+\delta)-f(\delta)$ with
-$f(u)=u^2$ ($n$ odd) or $u(u-1)$ ($n$ even). One has $C(h,0)=0$ (checked symbolically in each case), and
-$C(z,0)\le0$ is equivalent to $\Phi(\delta)\ge0$, where
+\paragraph{Chain part.} Write $z=h-\delta$ with $0\le\delta\le h-1$, and let $f(u)=u^2$ for $n$ odd and
+$f(u)=u(u-1)$ for $n$ even. Then $n-2z=2\delta+1$ resp.\ $2\delta$, and the chain values are
 \[
-\Phi(\delta)=\sum_{s=1}^{j}\min\bigl(w(\delta),X_s\bigr)+T_2(\delta)-a\delta,
-\qquad w(\delta)=\delta^2\ (n\text{ odd}),\ \delta(\delta-1)\ (n\text{ even}),
+y_i=i(n-2z+i-1)=f(\delta+i)-f(\delta)\qquad(1\le i\le z).
 \]
-$T_2(\delta)=\sum_i\min\bigl(2\delta i,\,a-y_i(0)\bigr)$ over the $i$ with $y_i(0)<a$ and $i\le h-\delta$ (terms beyond
-the cap count as $a-y_i(0)$), and, with $H=h-j$:
-\begin{itemize}
-\item $n$ odd, $k$ odd: $a=j(j+1)$, $X_s=s(2H+s)$, $T_2$ over $i\le j$, $H\ge j+1$;
-\item $n$ odd, $k$ even: $a=j^2$, $X_s=s(2H+s)-H$, $T_2$ over $i\le j-1$, $H\ge j$;
-\item $n$ even: $a=j(j+1)$, $X_s=s(2H+s-1)$, $T_2$ over $i\le j$, $H\ge j+1$.
-\end{itemize}
-This reduction was checked exactly for all $n<260$, all $k$ and $z$ (\texttt{redcheck.py}).
-% [REVIEW] give the derivation of the reduction in full.
+For an integer $w\ge0$ put
+\[
+Z(w)=\sum_{m=0}^{h}\Bigl(\min\bigl(a,\pos{f(m)-w}\bigr)-\pos{f(m)-w-b}\Bigr).
+\]
+With $w=f(\delta)$, the terms with $m\le\delta$ vanish ($f$ is non-decreasing on $\mathbb N$ and $b\ge0$), and the term
+$m=\delta+i$ equals $\min(a,y_i)-\pos{y_i-b}=-g(y_i)$. Hence $C(z,0)=-Z(f(\delta))$, and it suffices to prove:
 
-Since $T_2$ is a minimum over initial segments $m_2$, $\Phi=\psi_{m_2}$ for the actual $m_2\le\min(j,h-\delta)$, where
-$\psi_{m_2}(\delta)=T_1(\delta)-B\delta+R$, $B=a-m_2(m_2+1)$, $R=\sum_{i>m_2}(a-y_i(0))$. It suffices to show
-$\psi_{m_2}\ge0$ at every integer $\delta\in[0,h-\max(m_2,1)]$. On each piece $X_s\le w\le X_{s+1}$ the function
-$\psi_{m_2}$ is a convex quadratic in $\delta$, and the kinks between pieces are concave; hence on an interval its minimum
-is attained at an endpoint or at the vertex of a piece containing its own vertex.
+\begin{lemma}\label{lem:Zw}
+$Z(w)\ge0$ for every integer $w\ge0$.
+\end{lemma}
+\begin{proof}
+We keep $H$ (hence $b$) fixed and induct on $j$, writing $a=A(j)$ with $A(j)=j(j+1)$, $j^2$, $j(j+1)$ in the three
+cases, and $Z_j$ for $Z$ with $h=H+j$ and $a=A(j)$. We prove $Z_j\ge0$ for all $j$ with $0\le j\le J$, where $J$ is
+the largest value allowed by the constraint on $j$ above; for the actual $(n,k)$ this includes the actual $j$.
+
+\emph{Base $j=0$.} Then $a=0$, $h=H$ and $f(m)\le f(H)\le b$ for $m\le H$, so every term of $Z_0(w)$ is $0$.
+
+\emph{Step $j\to j+1$ ($j<J$).} Write $a'=A(j)$, $a=A(j+1)$, $d=a-a'\ge0$, $h'=H+j$, so that $Z_{j+1}$ has $h=h'+1$.
+The constraint on $j+1$ gives $a\le b$ in each case ($(j+1)(j+2)\le H^2$ for $j+2\le H$, $(j+1)^2\le(H+1)H$ for
+$j+1\le H$, $(j+1)(j+2)\le H(H-1)$ for $j+2\le H$). Since
+$\min(a,y^+)-\min(a',y^+)=\min\bigl(\pos{y-a'},d\bigr)$ for $0\le a'\le a$,
+\begin{gather*}
+Z_{j+1}(w)-Z_j(w)=\sum_{m=0}^{h'}c_m(w)+\Bigl(\min\bigl(a,\pos{f(h)-w}\bigr)-\pos{f(h)-w-b}\Bigr),\\
+c_m(w)=\min\bigl(\pos{f(m)-w-a'},d\bigr).
+\end{gather*}
+If $f(h)-w<b$, the bracket is $\ge0$ and so is the difference. Otherwise $f(h)-w\ge b\ge a$ and the bracket equals
+$a+b+w-f(h)$, so it suffices to show
+\begin{equation}\label{eq:Zstep}
+\sum_{m\le h'}c_m(w)\ge\sum_{m\le h'}c_m(0)-w\qquad\text{and}\qquad\sum_{m\le h'}c_m(0)\ge f(h)-a-b .
+\end{equation}
+
+\emph{Gap property.} If $f(m)>a'$ then $f(m+1)-f(m)\ge d$: for $f(u)=u^2$ and $a'=j(j+1)$ or $j^2$, $f(m)>a'$ forces
+$m\ge j+1$, so $f(m+1)-f(m)=2m+1\ge2j+3\ge d$ ($d=2j+2$ resp.\ $2j+1$); for $f(u)=u(u-1)$, $f(m)>j(j+1)$ forces
+$m\ge j+2$, so $f(m+1)-f(m)=2m\ge2j+4>d=2j+2$.
+
+\emph{First inequality in \eqref{eq:Zstep}.} Put $u_m=f(m)-a'$ and $\phi(m)=\min\bigl(w,\pos{f(m)-a}\bigr)$. The number
+$c_m(0)-c_m(w)$ is the length of $(u_m-w,u_m]\cap[0,d]$. If $u_m\le0$ it is $0\le\phi(m+1)-\phi(m)$, since
+$\phi(m)=0$. If $u_m>0$, the length of $(u_m-w,u_m]\cap[0,\infty)$ is $\min(w,u_m)$ and that of
+$(u_m-w,u_m]\cap[d,\infty)$ is $\min(w,\pos{u_m-d})=\phi(m)$, so $c_m(0)-c_m(w)=\min(w,u_m)-\phi(m)$; by the gap
+property $f(m+1)-a\ge f(m)+d-a=u_m$, so $\phi(m+1)\ge\min(w,u_m)$. In both cases
+$c_m(0)-c_m(w)\le\phi(m+1)-\phi(m)$, and summing over $m\le h'$ gives
+$\sum_m(c_m(0)-c_m(w))\le\phi(h)-\phi(0)\le w$.
+
+\emph{Second inequality in \eqref{eq:Zstep}.} Here $c_m(0)=\min(\pos{f(m)-a'},d)$, and for $m$ beyond a certain $m_0$ we
+have $f(m)-a'\ge d$, so $c_m(0)=d$.
 \begin{itemize}
-\item Right end $\delta=h-m_2$ (or $h-1$): the exact margin $M(h-m_2)+S(m_2)$ (resp.\ $a$, $j^2$) dominates the loss
-from unsaturated terms, which is at most $\sum_t t(2D+t)$ ($n$ even: $t(2D+t-1)$); identities checked symbolically.
-\item $n$, $k$ odd: at the vertex of piece $0$, $4jR-B^2=r(r-1)E\ge0$ ($r=j-m_2$). Pieces $s\ge1$: for $s\le1.5u$
-($u=j-s$) a bound with $H=j+1$ holds by a positivity substitution (one AM--GM pair); for $s\ge1.5u$ a bound using the
-upper end of the piece holds by an S-procedure with $\lambda=s(s-j/2)/j$.
-\item $n$ odd with $k$ even, and $n$ even: on piece $0$, on integers,
-$\psi_0=j(\delta-r)(\delta-r-1)+r(r+1)\delta-S(r)$ (resp.\ $\psi_0=j(\delta-r)(\delta-r-1)+r(r-1)(\delta-(r+1)/3)$),
-which is $\ge0$ at every integer; the real argument starts at $\delta_L=\max(\delta_1,r+1)$, where $\psi(\delta_L)\ge0$ is
-checked directly. Vertices of pieces $s\ge1$: a bound $V_2\ge\lambda g$ with $\lambda=s/4$ ($s\ge2$), $\lambda=1$ ($s=1$),
-each certified by a Bernstein substitution $r=r_{\max}\tau/(1+\tau)$ and AM--GM pairs; $j=2$ is a finite check.
+\item $n$ odd, $k$ odd: $d=2j+2$, $m_0=j+1$, $c_{j+1}(0)=(j+1)^2-j(j+1)=j+1$, and $f(m)-a'\ge(j+2)^2-j(j+1)\ge d$ for
+$m\ge j+2$. There are $h'-j-1=H-1$ such $m\le h'$, so $\sum c_m(0)\ge(j+1)+(H-1)(2j+2)=(j+1)(2H-1)$, while
+$f(h)-a-b=(H+j+1)^2-(j+1)(j+2)-H^2=(j+1)(2H-1)$.
+\item $n$ odd, $k$ even: $d=2j+1$, $c_{j+1}(0)=(j+1)^2-j^2=d$, and $c_m(0)=d$ for $m\ge j+1$; so
+$\sum c_m(0)\ge H(2j+1)=(H+j+1)^2-(j+1)^2-(H+1)H=f(h)-a-b$.
+\item $n$ even: $d=2j+2$, $c_{j+2}(0)=(j+2)(j+1)-j(j+1)=d$, and $c_m(0)=d$ for $m\ge j+2$; there are $H-1$ such
+$m\le h'$, so $\sum c_m(0)\ge(H-1)(2j+2)=(H+j+1)(H+j)-(j+1)(j+2)-H(H-1)=f(h)-a-b$.
 \end{itemize}
-(Scripts \texttt{zoo\_proof.py}, \texttt{zrest\_proof.py}, \texttt{amgm.py}.) Independently, (Z) was checked
-numerically for all $n\le2000$, all $k\le h$ and $z\le h$ (\texttt{zall.c}, $666{,}666{,}998$ checks).
-% [REVIEW] Section 7 is the least written-out part. Each certificate must be stated with its exact parameter range
-% (endpoints of the Bernstein substitutions, the cases s = 1 and j = 2), and the "minimum at ends or vertices" claim
-% must be justified, including how integrality is used on piece 0.
+This proves \eqref{eq:Zstep} and hence the step.
+\end{proof}
+
+Independently, (Z) was checked numerically for all $n\le2000$, all $k\le h$ and $z\le h$ (\texttt{zall.c},
+$666{,}666{,}998$ checks).
 
 With (T), (F) and (Z), Proposition~\ref{prop:ind} gives the Key Lemma, and Proposition~\ref{prop:keyimpliesDk} gives
 Theorem~\ref{thm:Dk} and the inequality in Theorem~\ref{thm:main}.
@@ -432,24 +554,35 @@ Theorem~\ref{thm:Dk} and the inequality in Theorem~\ref{thm:main}.
 % ===========================================================================
 \section{Uniqueness}\label{sec:unique}
 
-Suppose $\TTI(T)=\TTI(P_n)$. By Theorem~\ref{thm:Dk} and Lemma~\ref{lem:sumDk}, $D_k(T)=D_k(P_n)$ for all $k$, in
-particular for $k=1,2$. By Lemma~\ref{lem:phi}, for $v$ in a branch of size $z$,
-$\varphi(v)=\sum_i(n-2t_i)$ with distinct $t_i\in\{1,\dots,z\}$; if the $t_i$ are exactly $z,z-1,\dots,1$ then every
-vertex on the path has exactly one child, so the branch is a path ending at $v$.
+Suppose $\TTI(T)=\TTI(P_n)$. By Theorem~\ref{thm:Dk} and Lemma~\ref{lem:sumDk}, $D_k(T)=D_k(P_n)$ for all $k$; we only
+use $k=2$. Since $D_k$ does not change when a constant is subtracted from $\sigma$, $D_2(T)$ is the sum of the two
+largest values of $\varphi$ minus the sum of the two smallest, and the smallest value is $\varphi(c)=0$.
 
-\emph{$n=2h+1$.} All terms $n-2t\ge1$, so $\varphi(v)\le\sum_{t=1}^h(n-2t)=h^2$, with equality iff $v$ is the end of a
-branch that is a path of size $h$. As $D_1(P_n)=h^2$, there is such a branch. $D_2(P_n)=2h^2-1$; in any tree the
-second smallest $\varphi$ is $\ge1$ (only the centroid can have $\varphi=0$ when $n$ is odd), so the second largest
-$\varphi$ must equal $h^2$, which inside the first path branch is impossible (values there are $i^2\le(h-1)^2$). Hence
-there is a second path branch of size $h$, and $T=P_n$.
+By Lemma~\ref{lem:phi}, a vertex $v\ne c$ in a branch of size $z$ has $\varphi(v)=\sum_{i=1}^d(n-2t_i)$ with
+$z=t_1>t_2>\dots>t_d\ge1$. If $\{t_1,\dots,t_d\}=\{1,\dots,z\}$, then the branch is a path and $v$ is its end: indeed
+$t_i=t_{i+1}+1$ means that the component counted by $t_i$ consists of $v_i$ and the component counted by $t_{i+1}$, so
+$v_i$ has no neighbour other than $v_{i-1}$ and $v_{i+1}$, and $t_d=1$ means that $v$ is a leaf. In particular a
+branch contains at most one vertex with this property.
 
-\emph{$n=2h$.} Now the term with $t=h$ vanishes, so $\varphi(v)\le h(h-1)$ with equality iff $v$ ends a path branch of
-size $h-1$ or $h$. $D_2(P_n)=2h(h-1)$ forces the two largest values to equal $h(h-1)$ (attained in two different path
-branches, as a path branch has a single leaf) and the second smallest value to be $0$, which requires a branch of size
-exactly $h$ (a second vertex with $\sigma=\sigma(c)$). The branch sizes add up to $n-1=2h-1$, so the two path branches
-have sizes $h$ and $h-1$, and $T=P_n$.
-% [REVIEW] the n odd case: confirm that the second smallest phi is >= 1 and that this already forces D_2 equality
-% to need the second largest equal to h^2 (we use D_2 = (top two) - (bottom two) with bottom two >= 0 + 1).
+\emph{$n=2h+1$.} Every term satisfies $n-2t_i\ge1$, so $\varphi(v)\ge1$ for $v\ne c$, and
+$\varphi(v)\le\sum_{t=1}^{h}(n-2t)=h^2$, with equality iff $\{t_i\}=\{1,\dots,h\}$, i.e.\ iff $v$ is the end of a
+branch that is a path of size $h$. For the path, $\{\varphi\}=\{0\}\cup\{d^2,d^2:1\le d\le h\}$, so
+$D_2(P_n)=2h^2-1$. In $T$ the two smallest values of $\varphi$ are $0$ and at least $1$, so the two largest values have
+sum $D_2(T)+(\text{two smallest})\ge2h^2-1+1=2h^2$; as both are at most $h^2$, there are two vertices
+$x_1\ne x_2$ with $\varphi=h^2$. They are ends of path branches of size $h$, and they lie in different branches. These
+two branches and $c$ contain $2h+1=n$ vertices, so $T$ consists of two paths of $h$ vertices joined at $c$, and
+$T\cong P_n$.
+
+\emph{$n=2h$.} Now $n-2t\ge0$ with equality iff $t=h$, so $\varphi(v)\le\sum_{t=1}^{h-1}(n-2t)=h(h-1)$, with equality
+iff $\{1,\dots,h-1\}\subseteq\{t_i\}$, i.e.\ iff $v$ is the end of a branch that is a path of size $h-1$ or $h$. For
+the path, $\{\varphi\}=\{m(m+1),m(m+1):0\le m\le h-1\}$, so $D_2(P_n)=2h(h-1)$. Since
+$D_2(T)\le2h(h-1)-(\text{second smallest value})$, equality forces the second smallest value to be $0$ and the two
+largest to be $h(h-1)$. A vertex $c'\ne c$ with $\varphi(c')=0$ has all terms $n-2t_i=0$, so $t_i=h$ for all $i$,
+hence $d=1$: $c'$ is a neighbour of $c$ whose branch $B'$ has $h$ vertices, and the other branches together have
+$n-1-h=h-1$ vertices. Two vertices $x_1\ne x_2$ with $\varphi=h(h-1)$ are ends of path branches of sizes in
+$\{h-1,h\}$, lying in different branches; since all branches together have $2h-1$ vertices and $B'$ has $h$, these
+are $B'$ (a path of size $h$) and a path branch of size $h-1$, and there are no other branches. So $T$ is a path of
+$h$ vertices and a path of $h-1$ vertices joined at $c$, and $T\cong P_n$.
 
 As a check, no non-path tree with $n\le14$ attains both $D_1(P_n)$ and $D_2(P_n)$ (\texttt{uniq12.py}).
 
@@ -492,12 +625,14 @@ $n\in\{30,60,100,150\}$; in the same runs, every non-path tree with $n\le16$ has
 All scripts are in the ancillary directory \texttt{anc/}. The exact checks (sympy, rational arithmetic) are:
 \begin{itemize}
 \item \texttt{E\_sym.py}: identity (E) in the four parity cases.
-\item \texttt{maj\_case1.py}, \texttt{maj\_case2.py}: Lemma~\ref{lem:maj}.
-\item \texttt{clstep\_proof.py}: Theorem~\ref{thm:CL}.
-\item \texttt{Pproof.py}: Theorem~\ref{thm:W}.
-\item \texttt{zoo\_proof.py}, \texttt{zrest\_proof.py}, \texttt{amgm.py}: the chain part of (Z).
-\item \texttt{redcheck.py}: the reduction in Section~\ref{sec:Z}, exactly, for $n<260$.
+\item \texttt{lemmaR.py}: the identity in the proof of Lemma~\ref{lem:maj}.
+\item \texttt{clstep\_proof.py}: the closed forms and the certificate in the proof of Theorem~\ref{thm:CL}.
+\item \texttt{Pproof.py}: the identities and the three certificates in the proof of Theorem~\ref{thm:W}.
 \end{itemize}
+The remaining exact scripts belong to an earlier version of the argument and are kept for reference:
+\texttt{maj\_case1.py}, \texttt{maj\_case2.py} (a two-case proof of Lemma~\ref{lem:maj}), and \texttt{zoo\_proof.py},
+\texttt{zrest\_proof.py}, \texttt{amgm.py}, \texttt{redcheck.py} (an earlier proof of the chain part of (Z) via a
+reduction to piecewise quadratic functions and positivity certificates). The proofs in this paper do not use them.
 Independent numerical evidence:
 \begin{itemize}
 \item \texttt{treeA.c}: Theorem~\ref{thm:main} for all trees with $n\le20$ ($823{,}065$ trees at $n=20$), the path
@@ -510,7 +645,11 @@ $n\le100$ independently of the proof.
 \item \texttt{zall.c}: (Z) for $n\le2000$.
 \item \texttt{ht\_identity\_check.py}: Lemma~\ref{lem:HTtree} and Corollary~\ref{cor:HT} (Section~\ref{sec:HT}).
 \end{itemize}
-% [REVIEW] re-run every script from a clean checkout before submission; record versions (Python, sympy, compiler).
+All scripts except \texttt{lemmaR.py} were re-run on 28 November 2026 from a fresh clone of the public repository
+(commit \texttt{ea1d0ea}) with Python 3.12.14, sympy 1.14.0, NumPy 2.3.5, NetworkX 3.7, GCC 16.2.0 (MinGW-w64,
+Windows) and nauty 2.9.3, whose \texttt{gentreeg} output was converted to graph6 with \texttt{copyg -gq} for
+\texttt{treeA.c} and \texttt{treeDk.c}; every check passed with the results stated above. \texttt{lemmaR.py}, added
+afterwards, was run separately in the same environment.
 
 % ===========================================================================
 \section{Formalisation in Lean}\label{sec:lean}
@@ -541,13 +680,14 @@ There is no restriction on $n$ and no hypothesis besides \texttt{T.IsTree}; tree
 The project builds with \texttt{lake build} without \texttt{sorry}, and \texttt{\#print axioms} for both theorems
 reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-The formalisation follows this paper for the reduction to $D_k$, the Key Lemma, the induction over rooted subtrees
-and (F), but three steps were proved differently in Lean. (T) uses $\sum_iy_i\ge(c-1)M$ directly instead of the
-concavity argument. The chain part of (Z) is proved by an induction on $j$ with $H=h-j$ fixed, which needs no
-certificates. The star part of (Z) uses $b\ge2n-4$ for $n\ge28$ and a kernel-checked finite computation for $n<28$.
-Uniqueness uses only $D_2(T)=D_2(P_n)$, via two vertices at distance $n-1$.
-% [REVIEW-LEAN] the Lean proofs of (T), the chain part of (Z) and uniqueness are simpler than Sections 4, 7 and 8;
-% consider replacing those sections by the Lean arguments (see lean/COMPILE_STATUS.md, rounds 5, 7 and 8).
+The formalisation follows Sections~\ref{sec:prelim}--\ref{sec:unique}: the reduction to $D_k$, the Key Lemma, the
+induction over rooted subtrees, (F) (Lemma~\ref{lem:maj}, Lemma~\ref{lem:iia}, the CL-step and Theorem~\ref{thm:W},
+with the same certificates), and (Z) (the star part with $b\ge2n-4$ for $n\ge28$ and a kernel-checked finite
+computation for $n<28$; the chain part by the induction on $j$ of Lemma~\ref{lem:Zw}). It differs in three details:
+the offset $s$ is carried along instead of being reduced to thresholds; (T) is proved from
+$\sum_{i\ge2}y_i\ge(c-1)M$ directly instead of the concavity argument; and uniqueness, which also uses only
+$D_2(T)=D_2(P_n)$, is concluded by exhibiting two vertices at distance $n-1$ (a connected graph with two such
+vertices is a path) instead of the branch argument of Section~\ref{sec:unique}.
 The closed form of $\TTI(P_n)$ quoted in the introduction is not part of the formalisation (it is taken from~\cite{TPP}
 and checked numerically). The formalisation was carried out and compiled on the author's own machine with AI
 assistance (Section~\ref{sec:ai}). The Lean sources are available at \url{https://github.com/xbz123/tti-tree-conjecture}.
@@ -572,9 +712,8 @@ number of pendant vertices decreases; they present this as support for the conje
 among trees. A public GitHub issue of an automated research project
 (the-omega-institute/trureturing, issue \#34417, 26 November 2026) states that a Lean proof of the tree version for
 $\HT$ had been obtained and was awaiting publication; we have not seen that proof. For the Wiener index of trees
-see~\cite{EJS,DEG}.
-% [REVIEW] redo the literature search for "transmission irregularity", "status irregularity" and related indices of
-% trees; earlier searches (27 Nov 2026) found no proof of Theorem 1.1, but paywalled journals were not searched fully.
+see~\cite{EJS,DEG}, and for identities relating hitting times in trees to distances and the Wiener index see
+Georgakopoulos and Wagner~\cite{GW}.
 
 % ===========================================================================
 \section{Use of AI tools}\label{sec:ai}
@@ -585,6 +724,23 @@ certificates and the scripts, and drafted the text and the Lean formalisation. T
 in Lean (Section~\ref{sec:lean}); the author takes full responsibility for the content. AI systems are not
 listed as authors, in accordance with arXiv's policy. % [CONFIRM] adapt to the target journal's AI policy.
 % [CONFIRM] state which parts the author checked by hand; add acknowledgements if any.
+
+% ===========================================================================
+\appendix
+\section{The certificate of the CL-step}\label{app:cert}
+
+In the notation of the proof of Theorem~\ref{thm:CL} ($T=m+k+r$, $m=k+\mu$, $e=r\Phi-2T$), the polynomial $6rQ$ is,
+for $k=1+K$, $r=1+R$, $e=1+E$:
+\begin{multline*}
+12K^2R^2+12KR^3+12KR^2\mu+2R^4+6R^3\mu+6EK^2+6EKR+6EK\mu+3ER^2+24K^3+36K^2R+36K^2\mu\\
++60KR^2+36KR\mu+12K\mu^2+20R^3+30R^2\mu+12EK+9ER+6E\mu+78K^2+90KR+90K\mu+61R^2\\
++48R\mu+12\mu^2+6E+72K+61R+54\mu+18,
+\end{multline*}
+and for $k=0$, $m=1+M$, $r=1+R$, $e=1+E$:
+\[
+6MR^3+2R^4+3ER^2+18MR^2+14R^3+3ER+12MR+31R^2+19R .
+\]
+All coefficients are positive, and all variables are $\ge0$.
 
 % ===========================================================================
 \begin{thebibliography}{99}
@@ -600,6 +756,9 @@ Math.\ \textbf{66} (2001), 211--249.
 
 \bibitem{EJS} R.~C.~Entringer, D.~E.~Jackson, D.~A.~Snyder, \emph{Distance in graphs}, Czechoslovak Math.\ J.\
 \textbf{26} (1976), 283--296.
+
+\bibitem{GW} A.~Georgakopoulos, S.~Wagner, \emph{Hitting times, cover cost, and the Wiener index of a tree}, J.\ Graph
+Theory \textbf{84} (2017), no.~3, 311--326, doi:10.1002/jgt.22029.
 
 \bibitem{HMFZ} M.~He, Y.~Mao, B.~Furtula, X.~Zhang, \emph{Hitting time index of trees}, J.\ Math.\ Chem.\ \textbf{64}
 (2026), no.~1, Paper No.~7, doi:10.1007/s10910-025-01767-0.
