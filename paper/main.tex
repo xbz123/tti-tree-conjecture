@@ -27,7 +27,7 @@
 \author{Bingzhou Xie}
 \email{bingzhouxie@gmail.com}
 
-\date{28 November 2026}
+\date{28 November 2026; revised 2 December 2026}
 
 \begin{document}
 
@@ -38,7 +38,8 @@ $\TTI(P_n)$, with equality only for the path $P_n$. This answers a question of T
 In fact we prove the stronger statement that for every $k$, the difference between the sum of the $k$ largest and the
 sum of the $k$ smallest transmissions is maximised by the path. Since the hitting time index of a tree satisfies
 $\HT(T)=(n-1)W(T)+\TTI(T)$, where $W$ is the Wiener index, it follows that the path is also the unique maximiser of the
-hitting time index among trees, confirming a remark of Palacios, Tamura, Wiberg and Petojevi\'c. Parts of the proof reduce to
+hitting time index among trees, confirming a remark of Palacios, Tamura, Wiberg and Petojevi\'c; this consequence was
+obtained independently, by a different argument, by Y.~Chen. Parts of the proof reduce to
 explicit polynomial identities and positivity certificates, which we verify by exact computer algebra; scripts are
 provided as ancillary files.
 \end{abstract}
@@ -92,7 +93,10 @@ Palacios~\cite{Pal25} conjectured that the path maximises $\HT$ among all connec
 Palacios, Tamura, Wiberg and Petojevi\'c~\cite[\S3]{PTWP} disproved this conjecture with the lollipop graph $L(6,4)$
 (a clique $K_4$ with a path on two vertices attached by an edge), for which $\HT(L(6,4))=224>223=\HT(P_6)$, and remarked
 in passing that the path seems to attain the maximum value of $\HT$ among trees. Corollary~\ref{cor:HT} confirms this
-observation.
+observation. Corollary~\ref{cor:HT} and the identity $\HT(T)=(n-1)W(T)+\TTI(T)$ were also obtained independently by
+Y.~Chen~\cite{Chen26}, with a Lean formalisation; there the extremality of the path is proved directly for $\HT$, by
+merging pendant paths, and does not give Theorem~\ref{thm:main}. Our route derives Corollary~\ref{cor:HT} from
+Theorem~\ref{thm:main}.
 
 \subsection*{Structure of the proof}
 Section~\ref{sec:prelim} collects elementary facts and reduces Theorem~\ref{thm:main} to Theorem~\ref{thm:Dk}.
@@ -590,7 +594,7 @@ As a check, no non-path tree with $n\le14$ attains both $D_1(P_n)$ and $D_2(P_n)
 % ===========================================================================
 \section{The hitting time index of trees}\label{sec:HT}
 
-\begin{lemma}\label{lem:HTtree}
+\begin{lemma}[see also~\cite{Chen26}]\label{lem:HTtree}
 For every tree $T$ on $n$ vertices and $u,v\in V$: $H(u,v)+H(v,u)=2(n-1)d(u,v)$ and
 $H(u,v)-H(v,u)=2(\sigma(v)-\sigma(u))$. Consequently
 \[
@@ -709,7 +713,11 @@ in a tree increases $\HT$ under a suitable hypothesis, which gives families of t
 number of pendant vertices decreases; they present this as support for the conjecture that the path maximises $\HT$
 among trees. A public GitHub issue of an automated research project
 (the-omega-institute/trureturing, issue \#34417, 26 November 2026) states that a Lean proof of the tree version for
-$\HT$ had been obtained and was awaiting publication; we have not seen that proof. For the Wiener index of trees
+$\HT$ had been obtained and was awaiting publication; we have not seen that proof. Independently, Y.~Chen~\cite{Chen26}
+(Zenodo preprint and Lean 4 formalisation, 27 November 2026) proved the identity $\HT(T)=(n-1)W(T)+G(\pi_T)$, where
+$G(\pi_T)=\TTI(T)$ is the Gini mean difference of the transmissions, together with
+$\HT(S_n)\le\HT(T)\le\HT(P_n)$ for every tree $T$ and the equality cases; the upper bound is proved there by merging
+pendant paths and does not yield Theorem~\ref{thm:main}. For the Wiener index of trees
 see~\cite{EJS,DEG}, and for identities relating hitting times in trees to distances and the Wiener index see
 Georgakopoulos and Wagner~\cite{GW}.
 
@@ -753,6 +761,10 @@ Math.\ \textbf{66} (2001), 211--249.
 
 \bibitem{EJS} R.~C.~Entringer, D.~E.~Jackson, D.~A.~Snyder, \emph{Distance in graphs}, Czechoslovak Math.\ J.\
 \textbf{26} (1976), 283--296.
+
+\bibitem{Chen26} Y.~Chen, \emph{Exact Wiener--transmission decomposition and complete tree extremality for the
+random-walk hitting time index}, Zenodo preprint (27 November 2026), doi:10.5281/zenodo.24574394; Lean formalisation at
+\url{https://github.com/yingchen066/hitting-time-index-lean}.
 
 \bibitem{GW} A.~Georgakopoulos, S.~Wagner, \emph{Hitting times, cover cost, and the Wiener index of a tree}, J.\ Graph
 Theory \textbf{84} (2017), no.~3, 311--326, doi:10.1002/jgt.22029.

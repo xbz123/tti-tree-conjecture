@@ -12,6 +12,10 @@ irregularity (Azari) is
 This answers the question of Tamura, Palacios and Petojević (arXiv:2610.05663, §7). Since
 `HT(T) = (n − 1) W(T) + TTI(T)` for trees, the path is also the unique maximiser of the hitting time index among trees,
 confirming a remark of Palacios, Tamura, Wiberg and Petojević (arXiv:2611.34295, §3).
+This tree result for `HT`, and the identity above, were obtained independently by Y. Chen
+([doi:10.5281/zenodo.24574394](https://doi.org/10.5281/zenodo.24574394), Lean formalisation at
+[yingchen066/hitting-time-index-lean](https://github.com/yingchen066/hitting-time-index-lean)), who proves the
+extremality directly for `HT`; that argument does not give the `TTI` theorem.
 
 ## Contents
 
