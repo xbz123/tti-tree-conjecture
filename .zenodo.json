@@ -1,0 +1,21 @@
+{
+  "title": "The path uniquely maximises the total transmission irregularity of trees (Lean 4 formalisation)",
+  "upload_type": "software",
+  "description": "<p>For every tree T on n vertices, TTI(T) = Σ<sub>u&lt;v</sub> |σ(u) − σ(v)| ≤ TTI(P<sub>n</sub>), with equality if and only if T is the path P<sub>n</sub>, where σ(v) is the transmission (sum of distances) of v. The repository contains the paper and a complete Lean 4 + Mathlib formalisation (0 sorry).</p>",
+  "creators": [
+    {
+      "name": "Xie, Bingzhou"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "trees",
+    "transmission",
+    "transmission irregularity",
+    "Wiener index",
+    "hitting time index",
+    "extremal graph theory",
+    "Lean 4",
+    "formal verification"
+  ]
+}
