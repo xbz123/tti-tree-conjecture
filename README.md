@@ -1,5 +1,7 @@
 # The path uniquely maximises the total transmission irregularity of trees
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24742198.svg)](https://doi.org/10.5281/zenodo.24742198)
+
 For a vertex `v` of a tree `T` let `σ(v) = Σ_x d(v, x)` be its transmission. The total transmission
 irregularity (Azari) is
 
